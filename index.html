@@ -3,1877 +3,602 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0a0a0f">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="description" content="Daniel Habtamu Tsegaye, Full Stack Engineer. Building performant, scalable web applications with modern frameworks and AI integration.">
-    <title>Daniel Habtamu Tsegaye | Full Stack Engineer</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Daniel Habtamu Tsegaye, Head of Engineering at SDL Engineering, leading Hydrus.ai, Continuum and OncoChat. Full stack and AI engineer building cloud-native SaaS products.">
+    <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0e0e0d" media="(prefers-color-scheme: dark)">
+    <title>Daniel Habtamu Tsegaye | Head of Engineering</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
+        /* Index layout: one wide column of large, scannable rows.
+           Hover a row for a floating preview; click it for the full detail. */
         :root {
-            --bg-primary: #0a0a0f;
-            --bg-secondary: #111118;
-            --bg-card: #16161e;
-            --bg-card-hover: #1e1e2a;
-            --border-subtle: #2a2a3a;
-            --border-accent: #3a3a5a;
-            --accent-primary: #64ffda;
-            --accent-secondary: #7c3aed;
-            --accent-glow: rgba(100, 255, 218, 0.15);
-            --text-primary: #e2e8f0;
-            --text-secondary: #94a3b8;
-            --text-heading: #ffffff;
-            --text-accent: #64ffda;
+            --bg: #f7f7f5;
+            --ink: #0c0c0c;
+            --body: #333331;
+            --mid: #6f6f6b;
+            --faint: #b4b4af;
+            --line: #d9d9d4;
+            --chip: #ecece8;
+            --accent: #2f5bea;
+            --font: 'Onest', -apple-system, 'Segoe UI', sans-serif;
+            color-scheme: light;
         }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0e0e0d;
+                --ink: #f2f2ee;
+                --body: #c9c9c3;
+                --mid: #8f8f89;
+                --faint: #4a4a46;
+                --line: #2a2a27;
+                --chip: #1c1c1a;
+                --accent: #7c9cff;
+                color-scheme: dark;
+            }
         }
 
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 80px;
-        }
+        * { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; scroll-padding-top: 72px; }
+        body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.55 var(--font); overflow-x: hidden; }
+        a { color: inherit; }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
 
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: var(--bg-primary);
-            color: var(--text-primary);
-            line-height: 1.7;
-            overflow-x: hidden;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 1100px;
+        .in {
+            max-width: 1160px;
             margin: 0 auto;
-            padding: 0 1rem;
+            padding-left: max(20px, env(safe-area-inset-left));
+            padding-right: max(20px, env(safe-area-inset-right));
         }
 
-        section {
-            padding: 5rem 0;
-            position: relative;
-        }
-
-        .section-label {
-            display: inline-flex;
-            align-items: center;
-            gap: 1rem;
-            font-family: 'JetBrains Mono', monospace;
-            color: var(--accent-primary);
-            font-size: 0.875rem;
-            font-weight: 500;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            margin-bottom: 1rem;
-        }
-
-        .section-title {
-            font-size: clamp(1.75rem, 3vw, 2.5rem);
-            font-weight: 700;
-            color: var(--text-heading);
-            margin-bottom: 3rem;
-        }
-
-        /* ==================== CANVAS ==================== */
-        #particles {
-            position: fixed;
+        /* ---------- top bar ---------- */
+        .bar {
+            position: sticky;
             top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            will-change: transform;
-        }
-
-        /* ==================== NAVIGATION ==================== */
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-            height: 70px;
-            display: flex;
-            align-items: center;
-            transition: background-color 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        nav.scrolled {
-            background-color: rgba(10, 10, 15, 0.95);
+            z-index: 20;
+            background: color-mix(in srgb, var(--bg) 88%, transparent);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
-            box-shadow: 0 1px 0 var(--border-subtle);
+            border-bottom: 1px solid var(--ink);
         }
 
-        .nav-container {
-            width: 100%;
-            max-width: 1100px;
-            margin: 0 auto;
-            padding: 0 1.5rem;
-            display: flex;
+        .bar .in {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
             align-items: center;
+            gap: 16px;
+            height: 56px;
+            font-size: 14px;
+        }
+
+        .bar .name { font-weight: 600; text-decoration: none; }
+        .bar nav { display: flex; gap: 22px; }
+        .bar nav a { text-decoration: none; color: var(--mid); }
+        .bar nav a:hover { color: var(--ink); }
+        .bar .status { justify-self: end; display: inline-flex; align-items: center; gap: 8px; color: var(--mid); }
+        .bar .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #16a34a; box-shadow: 0 0 0 3px rgba(22, 163, 74, .18); }
+
+        @media (max-width: 760px) {
+            .bar .in { grid-template-columns: 1fr auto; }
+            .bar nav { display: none; }
+        }
+
+        /* ---------- hero ---------- */
+        .hero { padding-block: clamp(48px, 9vw, 112px) 28px; }
+
+        .hero h1 {
+            margin: 0;
+            font: 600 clamp(2.9rem, 10vw, 8.2rem)/0.9 var(--font);
+            letter-spacing: -0.055em;
+        }
+
+        .hero h1 span { color: var(--mid); }
+
+        .hero-foot {
+            display: grid;
+            grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+            gap: 32px;
+            margin-top: 36px;
+            align-items: end;
+        }
+
+        .hero-foot p { margin: 0; font-size: 1.15rem; color: var(--body); max-width: 50ch; }
+        .hero-foot p a { text-decoration-color: var(--faint); text-underline-offset: 3px; }
+        .hero-foot p a:hover { text-decoration-color: var(--ink); }
+
+        .facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 24px; margin: 0; }
+        .facts div { border-top: 1px solid var(--line); padding-top: 8px; }
+        .facts dt { font-size: 12.5px; color: var(--mid); }
+        .facts dd { margin: 2px 0 0; font-weight: 500; font-size: 15px; }
+
+        @media (max-width: 760px) { .hero-foot { grid-template-columns: 1fr; } }
+
+        /* ---------- section heads ---------- */
+        .cat {
+            display: flex;
             justify-content: space-between;
+            align-items: baseline;
+            gap: 12px;
+            padding-block: 72px 12px;
+            border-bottom: 1px solid var(--ink);
+            font-size: 13.5px;
+            color: var(--mid);
         }
 
-        .nav-logo {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 1.1rem;
-            font-weight: 500;
-            color: var(--accent-primary);
-            text-decoration: none;
-            width: 40px;
-            height: 40px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border: 1px solid var(--accent-primary);
-            border-radius: 6px;
-            transition: background 0.3s;
-        }
+        .cat h2 { margin: 0; font: 600 13.5px var(--font); color: var(--ink); }
 
-        .nav-logo:hover {
-            background: var(--accent-glow);
-        }
+        /* ---------- index rows ---------- */
+        .list { list-style: none; margin: 0; padding: 0; }
+        .item { border-bottom: 1px solid var(--line); }
 
-        .nav-toggle {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 44px;
-            height: 44px;
+        .row {
+            display: grid;
+            grid-template-columns: 130px minmax(0, 1fr) minmax(0, 240px) 28px;
+            gap: 16px;
+            align-items: baseline;
+            width: 100%;
+            padding: 16px 0;
             background: none;
-            border: none;
-            color: var(--text-primary);
-            font-size: 1.3rem;
+            border: 0;
+            color: inherit;
+            font: inherit;
+            text-align: left;
             cursor: pointer;
+            transition: color .2s ease;
         }
 
-        .nav-links {
-            list-style: none;
-            display: flex;
-            position: absolute;
-            top: 70px;
-            left: 0;
-            width: 100%;
-            flex-direction: column;
-            background: rgba(17, 17, 24, 0.98);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            padding: 0;
-            max-height: 0;
-            overflow: hidden;
-            transition: max-height 0.4s ease, padding 0.4s ease;
-        }
-
-        .nav-links.open {
-            max-height: 500px;
-            padding: 1rem 0;
-        }
-
-        .nav-links li {
-            text-align: center;
-        }
-
-        .nav-links a {
-            display: block;
-            padding: 0.75rem 1.5rem;
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: color 0.3s;
-            position: relative;
-        }
-
-        .nav-links a:hover,
-        .nav-links a.active {
-            color: var(--accent-primary);
-        }
-
-        /* ==================== HERO ==================== */
-        #hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            padding-top: 70px;
-            will-change: transform, opacity;
-        }
-
-        .hero-content {
-            max-width: 750px;
-        }
-
-        .hero-greeting {
-            font-family: 'JetBrains Mono', monospace;
-            color: var(--accent-primary);
-            font-size: 1rem;
-            font-weight: 400;
-            margin-bottom: 1.25rem;
-            padding-left: 12px;
-            border-left: 2px solid var(--accent-primary);
-            animation: fadeInUp 0.6s ease forwards;
-            opacity: 0;
-        }
-
-        .hero-name {
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            font-weight: 800;
-            color: var(--text-heading);
-            margin-bottom: 0.5rem;
-            line-height: 1.1;
-            animation: fadeInUp 0.6s ease 0.2s forwards;
-            opacity: 0;
-        }
-
-        .hero-title-line {
-            font-size: clamp(1.25rem, 3vw, 2rem);
-            font-weight: 600;
-            color: var(--text-secondary);
-            margin-bottom: 1.5rem;
-            min-height: 2.5rem;
-            animation: fadeInUp 0.6s ease 0.4s forwards;
-            opacity: 0;
-        }
-
-        #typed-text {
-            color: var(--text-secondary);
-        }
-
-        .cursor {
-            color: var(--accent-primary);
-            font-weight: 100;
-            animation: blink 1s step-end infinite;
-        }
-
-        @keyframes blink {
-            50% { opacity: 0; }
-        }
-
-        .hero-desc {
-            color: var(--text-secondary);
-            font-size: 1.05rem;
-            max-width: 540px;
-            margin-bottom: 2rem;
-            line-height: 1.8;
-            animation: fadeInUp 0.6s ease 0.5s forwards;
-            opacity: 0;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-            margin-bottom: 2.5rem;
-            animation: fadeInUp 0.6s ease 0.6s forwards;
-            opacity: 0;
-        }
-
-        .btn-primary {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 14px 32px;
-            background: var(--accent-primary);
-            color: var(--bg-primary);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            border-radius: 8px;
-            border: none;
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.3s;
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(100, 255, 218, 0.25);
-        }
-
-        .btn-secondary {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 14px 32px;
-            background: transparent;
-            color: var(--accent-primary);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.95rem;
-            border-radius: 8px;
-            border: 1px solid var(--accent-primary);
-            cursor: pointer;
-            transition: transform 0.2s, box-shadow 0.3s, background 0.3s;
-        }
-
-        .btn-secondary:hover {
-            transform: translateY(-2px);
-            background: var(--accent-glow);
-            box-shadow: 0 8px 25px rgba(100, 255, 218, 0.15);
-        }
-
-        .hero-socials {
-            display: flex;
-            gap: 1.5rem;
-            animation: fadeInUp 0.6s ease 0.8s forwards;
-            opacity: 0;
-        }
-
-        .hero-socials a {
-            color: var(--text-secondary);
-            font-size: 1.25rem;
-            transition: color 0.3s, transform 0.3s;
-        }
-
-        .hero-socials a:hover {
-            color: var(--accent-primary);
-            transform: translateY(-2px);
-        }
-
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* ==================== ABOUT ==================== */
-        #about {
-            background: var(--bg-secondary);
-        }
-
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .terminal {
-            background: #1a1a2e;
-            border: 1px solid var(--border-subtle);
-            border-radius: 12px;
-            overflow: hidden;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85rem;
-            line-height: 1.8;
-        }
-
-        .terminal-header {
-            background: #12121e;
-            padding: 12px 16px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            border-bottom: 1px solid var(--border-subtle);
-        }
-
-        .terminal-dot {
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-        }
-
-        .terminal-dot.red { background: #ff5f56; }
-        .terminal-dot.yellow { background: #ffbd2e; }
-        .terminal-dot.green { background: #27c93f; }
-
-        .terminal-title {
-            color: var(--text-secondary);
-            font-size: 0.75rem;
-            margin-left: 8px;
-        }
-
-        .terminal-body {
-            padding: 1.25rem;
-            color: var(--text-primary);
-        }
-
-        .terminal-body .key { color: var(--accent-primary); }
-        .terminal-body .string { color: #c792ea; }
-        .terminal-body .bracket { color: var(--text-secondary); }
-        .terminal-body .array-val { color: #ffcb6b; }
-        .terminal-body .bool { color: #f78c6c; }
-
-        .about-text h2 {
-            font-size: clamp(1.5rem, 2.5vw, 2rem);
-            font-weight: 700;
-            color: var(--text-heading);
-            margin-bottom: 1.25rem;
-            line-height: 1.3;
-        }
-
-        .about-text p {
-            color: var(--text-secondary);
-            margin-bottom: 1rem;
-            line-height: 1.8;
-        }
-
-        .about-stats {
-            display: flex;
-            gap: 2.5rem;
-            margin-top: 2rem;
-            flex-wrap: wrap;
-        }
-
-        .stat-item {
-            text-align: center;
-        }
-
-        .stat-number {
-            font-size: 1.75rem;
-            font-weight: 700;
-            color: var(--accent-primary);
-            display: block;
-        }
-
-        .stat-label {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-        }
-
-        /* ==================== EXPERIENCE ==================== */
-        #experience {
-            background: var(--bg-primary);
-        }
-
-        .timeline {
-            position: relative;
-            padding-left: 2rem;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 6px;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background: var(--border-subtle);
-        }
-
-        .timeline-item {
-            position: relative;
-            padding-bottom: 3rem;
-            padding-left: 2rem;
-        }
-
-        .timeline-item:last-child {
-            padding-bottom: 0;
-        }
-
-        .timeline-dot {
-            position: absolute;
-            left: -2rem;
-            top: 6px;
-            width: 14px;
-            height: 14px;
-            border-radius: 50%;
-            background: var(--bg-primary);
-            border: 2px solid var(--accent-primary);
-            z-index: 2;
-        }
-
-        .timeline-item:first-child .timeline-dot {
-            background: var(--accent-primary);
-            box-shadow: 0 0 12px var(--accent-glow), 0 0 24px rgba(100, 255, 218, 0.1);
-        }
-
-        .timeline-header {
-            margin-bottom: 1rem;
-        }
-
-        .timeline-header h3 {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--text-heading);
-            margin-bottom: 0.25rem;
-        }
-
-        .timeline-company {
-            color: var(--accent-primary);
-            font-weight: 600;
-            font-size: 1rem;
-        }
-
-        .timeline-meta {
-            display: flex;
-            gap: 1.5rem;
-            flex-wrap: wrap;
-            margin-top: 0.25rem;
-        }
-
-        .timeline-date,
-        .timeline-location {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-        }
-
-        .timeline-date i,
-        .timeline-location i {
-            margin-right: 6px;
-            font-size: 0.8rem;
-        }
-
-        .timeline-details {
-            list-style: none;
-            margin-bottom: 1rem;
-        }
-
-        .timeline-details li {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            line-height: 1.7;
-            padding-left: 1.25rem;
-            position: relative;
-            margin-bottom: 0.5rem;
-        }
-
-        .timeline-details li::before {
-            content: '>';
-            position: absolute;
-            left: 0;
-            color: var(--accent-primary);
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.85rem;
-        }
-
-        .timeline-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        .tag {
-            display: inline-block;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.7rem;
-            padding: 4px 12px;
-            background: rgba(100, 255, 218, 0.08);
-            color: var(--accent-primary);
-            border-radius: 4px;
-            border: 1px solid rgba(100, 255, 218, 0.15);
-            letter-spacing: 0.5px;
-        }
+        .row .yr { font-size: 13.5px; color: var(--mid); font-variant-numeric: tabular-nums; }
 
-        /* ==================== SKILLS ==================== */
-        #skills {
-            background: var(--bg-secondary);
+        .row .nm {
+            font: 600 clamp(1.7rem, 4.6vw, 3.4rem)/1.05 var(--font);
+            letter-spacing: -0.035em;
+            transition: transform .3s cubic-bezier(.2, .7, .2, 1);
         }
 
-        .skills-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1.25rem;
-        }
-
-        .skill-category {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 12px;
-            padding: 1.5rem;
-            transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
-        }
-
-        .skill-category-header {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .skill-icon {
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            background: rgba(100, 255, 218, 0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--accent-primary);
-            font-size: 1rem;
-            flex-shrink: 0;
-            transition: background 0.3s;
-        }
-
-        .skill-category h3 {
-            font-size: 1rem;
-            font-weight: 600;
-            color: var(--text-heading);
-        }
-
-        .skill-item {
-            margin-bottom: 0.75rem;
-        }
-
-        .skill-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .skill-info {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 6px;
-        }
-
-        .skill-name {
-            font-size: 0.85rem;
-            color: var(--text-primary);
-            font-weight: 400;
-        }
-
-        .skill-level {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.7rem;
-            color: var(--text-secondary);
-        }
-
-        .skill-bar {
-            width: 100%;
-            height: 4px;
-            background: var(--border-subtle);
-            border-radius: 2px;
-            overflow: hidden;
-        }
-
-        .skill-fill {
-            height: 100%;
-            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
-            border-radius: 2px;
-            width: 0;
-            transition: width 1s ease-out;
-        }
-
-        /* ==================== PROJECTS ==================== */
-        #projects {
-            background: var(--bg-primary);
-        }
-
-        .projects-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1.5rem;
-        }
-
-        .project-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 12px;
-            overflow: hidden;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-
-        .project-image {
-            position: relative;
-            height: 200px;
-            overflow: hidden;
-        }
-
-        .project-placeholder {
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: rgba(255, 255, 255, 0.3);
-            font-size: 3rem;
-        }
-
-        .project-overlay {
-            position: absolute;
-            inset: 0;
-            background: rgba(10, 10, 15, 0.85);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 1rem;
-            opacity: 0;
-            transition: opacity 0.3s;
-        }
-
-        .project-link {
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            border: 1px solid var(--accent-primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--accent-primary);
-            text-decoration: none;
-            font-size: 1.1rem;
-            transition: background 0.3s, color 0.3s;
-        }
-
-        .project-link:hover {
-            background: var(--accent-primary);
-            color: var(--bg-primary);
-        }
-
-        .project-info {
-            padding: 1.5rem;
-        }
-
-        .project-info h3 {
-            font-size: 1.2rem;
-            font-weight: 700;
-            color: var(--text-heading);
-            margin-bottom: 0.75rem;
-        }
-
-        .project-info p {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            line-height: 1.7;
-            margin-bottom: 1rem;
-        }
-
-        .project-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        /* ==================== EDUCATION ==================== */
-        #education {
-            background: var(--bg-secondary);
-        }
-
-        .education-grid {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 1.5rem;
-        }
-
-        .education-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: 12px;
-            padding: 1.75rem;
-            display: flex;
-            gap: 1.25rem;
-            transition: transform 0.3s, border-color 0.3s;
-        }
-
-        .education-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 12px;
-            background: rgba(100, 255, 218, 0.1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--accent-primary);
-            font-size: 1.2rem;
-            flex-shrink: 0;
-        }
-
-        .education-content {
-            flex: 1;
-        }
-
-        .education-date {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            color: var(--accent-primary);
-            display: block;
-            margin-bottom: 0.5rem;
-        }
-
-        .education-content h3 {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: var(--text-heading);
-            margin-bottom: 0.25rem;
-        }
-
-        .education-institution {
-            color: var(--text-secondary);
-            font-size: 0.95rem;
-            font-weight: 500;
-            display: block;
-            margin-bottom: 0.75rem;
-        }
-
-        .education-content p {
-            color: var(--text-secondary);
-            font-size: 0.9rem;
-            line-height: 1.7;
-        }
-
-        /* ==================== CONTACT ==================== */
-        #contact {
-            background: var(--bg-primary);
-            text-align: center;
-            border-top: 1px solid transparent;
-            border-image: linear-gradient(90deg, transparent, var(--accent-primary), transparent) 1;
-        }
-
-        .contact-content {
-            max-width: 550px;
-            margin: 0 auto;
-        }
-
-        .contact-content h2 {
-            font-size: clamp(1.75rem, 3vw, 2.5rem);
-            font-weight: 700;
-            color: var(--text-heading);
-            margin-bottom: 1.25rem;
-        }
-
-        .contact-content p {
-            color: var(--text-secondary);
-            font-size: 1rem;
-            line-height: 1.8;
-            margin-bottom: 2rem;
-        }
-
-        .contact-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            padding: 16px 40px;
-            background: var(--accent-primary);
-            color: var(--bg-primary);
-            text-decoration: none;
-            font-weight: 700;
-            font-size: 1rem;
-            border-radius: 8px;
-            transition: transform 0.2s, box-shadow 0.3s;
-            margin-bottom: 3rem;
-        }
-
-        .contact-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(100, 255, 218, 0.25);
-        }
-
-        .contact-socials {
-            display: flex;
-            justify-content: center;
-            gap: 1.25rem;
-        }
-
-        .social-circle {
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            border: 1px solid var(--border-subtle);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 1.15rem;
-            transition: color 0.3s, border-color 0.3s, transform 0.3s;
-        }
+        .row .role { font-size: 14px; color: var(--mid); text-align: right; }
 
-        .social-circle:hover {
-            color: var(--accent-primary);
-            border-color: var(--accent-primary);
-            transform: translateY(-3px);
-        }
-
-        /* ==================== FOOTER ==================== */
-        footer {
-            background: var(--bg-primary);
-            text-align: center;
-            padding: 2rem 1rem;
-            border-top: 1px solid var(--border-subtle);
-        }
-
-        footer p {
-            color: var(--text-secondary);
-            font-size: 0.85rem;
-            line-height: 1.6;
-        }
-
-        footer .footer-tech {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            color: var(--border-accent);
-            margin-top: 0.5rem;
-        }
-
-        /* ==================== SCROLL ANIMATIONS ==================== */
-        [data-animate] {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: opacity 0.6s ease, transform 0.6s ease;
-        }
-
-        [data-animate].visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        [data-animate-delay="1"] { transition-delay: 0.1s; }
-        [data-animate-delay="2"] { transition-delay: 0.2s; }
-        [data-animate-delay="3"] { transition-delay: 0.3s; }
-        [data-animate-delay="4"] { transition-delay: 0.4s; }
-        [data-animate-delay="5"] { transition-delay: 0.5s; }
-
-        /* ==================== RESPONSIVE ==================== */
-        @media (min-width: 768px) {
-            .container {
-                padding: 0 1.5rem;
-            }
-
-            section {
-                padding: 6rem 0;
-            }
-
-            .nav-toggle {
-                display: none;
-            }
-
-            .nav-links {
-                position: static;
-                flex-direction: row;
-                background: none;
-                backdrop-filter: none;
-                max-height: none;
-                overflow: visible;
-                padding: 0;
-                gap: 0.25rem;
-            }
-
-            .nav-links a {
-                padding: 0.5rem 0.75rem;
-                font-size: 0.85rem;
-            }
-
-            .nav-links a::after {
-                content: '';
-                position: absolute;
-                bottom: 0;
-                left: 50%;
-                transform: translateX(-50%);
-                width: 0;
-                height: 2px;
-                background: var(--accent-primary);
-                transition: width 0.3s;
-            }
-
-            .nav-links a.active::after,
-            .nav-links a:hover::after {
-                width: 70%;
-            }
-
-            .about-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 4rem;
-            }
-
-            .skills-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .projects-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-
-            .education-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-        }
-
-        @media (min-width: 1024px) {
-            .container {
-                padding: 0 2rem;
-            }
-
-            .skills-grid {
-                grid-template-columns: repeat(3, 1fr);
-            }
-
-            .timeline {
-                padding-left: 0;
-                max-width: 700px;
-                margin-left: auto;
-                margin-right: auto;
-            }
-        }
+        .row .pm { justify-self: end; align-self: center; width: 16px; height: 16px; position: relative; }
+        .row .pm::before, .row .pm::after { content: ""; position: absolute; left: 0; top: 7px; width: 16px; height: 2px; background: currentColor; transition: transform .3s ease; }
+        .row .pm::after { transform: rotate(90deg); }
+        .item.open .row .pm::after { transform: rotate(0deg); }
 
         @media (hover: hover) {
-            .skill-category:hover {
-                transform: translateY(-4px);
-                border-color: var(--accent-primary);
-                box-shadow: 0 8px 30px rgba(100, 255, 218, 0.08);
-            }
+            .list:hover .row { color: var(--faint); }
+            .list:hover .item:hover .row { color: var(--ink); }
+            .item:hover .row .nm { transform: translateX(10px); }
+        }
 
-            .skill-category:hover .skill-icon {
-                background: rgba(100, 255, 218, 0.2);
-            }
+        .item.open .row { color: var(--ink) !important; }
 
-            .project-card:hover {
-                transform: translateY(-6px);
-                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
-            }
+        @media (max-width: 720px) {
+            .row { grid-template-columns: 74px minmax(0, 1fr) 20px; }
+            .row .role { display: none; }
+        }
 
-            .project-card:hover .project-overlay {
-                opacity: 1;
-            }
+        /* expandable detail */
+        .detail {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows .35s cubic-bezier(.2, .7, .2, 1);
+        }
 
-            .education-card:hover {
-                transform: translateY(-3px);
-                border-color: var(--accent-primary);
-            }
+        .item.open .detail { grid-template-rows: 1fr; }
+        .detail > div { overflow: hidden; }
+
+        .detail-in {
+            display: grid;
+            grid-template-columns: 130px minmax(0, 1fr) minmax(0, 240px) 28px;
+            gap: 16px;
+            padding-bottom: 26px;
+        }
+
+        .detail-in .body { grid-column: 2; }
+        .detail-in .side { grid-column: 3; display: grid; gap: 10px; align-content: start; }
+
+        @media (max-width: 720px) {
+            .detail-in { grid-template-columns: 74px minmax(0, 1fr); }
+            .detail-in .body, .detail-in .side { grid-column: 2; }
+        }
+
+        .detail .lead { margin: 0 0 12px; font-size: 1.05rem; color: var(--ink); max-width: 62ch; }
+        .detail h3 { margin: 18px 0 6px; font: 600 14px var(--font); }
+        .detail h3 span { color: var(--mid); font-weight: 400; }
+        .detail ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; max-width: 66ch; }
+        .detail li { position: relative; padding-left: 18px; color: var(--body); font-size: 15px; }
+        .detail li::before { content: ""; position: absolute; left: 2px; top: 10px; width: 6px; height: 1px; background: var(--mid); }
+
+        .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+        .tags span { font-size: 12.5px; background: var(--chip); border-radius: 6px; padding: 4px 9px; }
+
+        .links { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 14px; font-weight: 500; }
+        .links a { text-decoration: none; border-bottom: 1px solid var(--ink); padding-bottom: 1px; }
+        .links a:hover { color: var(--accent); border-color: var(--accent); }
+
+        .shot { display: block; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); }
+        .shot img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+
+        /* ---------- floating preview ---------- */
+        .peek {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 320px;
+            border-radius: 8px;
+            overflow: hidden;
+            pointer-events: none;
+            opacity: 0;
+            transform: translate(-50%, -50%) scale(.9) rotate(-2deg);
+            transition: opacity .2s ease, transform .3s cubic-bezier(.2, .7, .2, 1);
+            z-index: 30;
+            box-shadow: 0 28px 60px -20px rgba(0, 0, 0, .5);
+            background: #fff;
+        }
+
+        .peek.on { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(-2deg); }
+        .peek img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+        .peek .card { aspect-ratio: 16 / 10; display: flex; flex-direction: column; justify-content: flex-end; padding: 20px; color: #fff; }
+        .peek .card b { font: 700 2.4rem/1 var(--font); letter-spacing: -0.035em; }
+        .peek .card span { font-size: 13.5px; opacity: .85; margin-top: 6px; }
+
+        @media (hover: none) { .peek { display: none; } }
+
+        /* ---------- capabilities ---------- */
+        .caps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; }
+        .caps div { padding: 16px 0; border-bottom: 1px solid var(--line); }
+        .caps h3 { margin: 0 0 4px; font: 600 15px var(--font); }
+        .caps p { margin: 0; color: var(--body); font-size: 14.5px; }
+
+        @media (max-width: 860px) { .caps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+        @media (max-width: 560px) { .caps { grid-template-columns: 1fr; } }
+
+        /* ---------- education ---------- */
+        .edu { list-style: none; margin: 0; padding: 0; }
+
+        .edu li {
+            display: grid;
+            grid-template-columns: 130px minmax(0, 1fr) minmax(0, 240px);
+            gap: 16px;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--line);
+            align-items: baseline;
+        }
+
+        .edu .yr { font-size: 13.5px; color: var(--mid); font-variant-numeric: tabular-nums; }
+        .edu b { font-weight: 600; font-size: 1.15rem; letter-spacing: -0.01em; }
+        .edu small { display: block; color: var(--mid); font-size: 14px; margin-top: 2px; }
+        .edu .where { font-size: 14px; color: var(--mid); text-align: right; }
+
+        @media (max-width: 720px) {
+            .edu li { grid-template-columns: 74px minmax(0, 1fr); }
+            .edu .where { display: none; }
+        }
+
+        /* ---------- contact ---------- */
+        .contact { padding-block: 96px 40px; }
+        .contact h2 { margin: 0; font: 600 clamp(2.4rem, 8vw, 6.4rem)/0.92 var(--font); letter-spacing: -0.05em; }
+        .contact h2 span { color: var(--mid); }
+
+        .contact-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px 28px;
+            margin-top: 32px;
+            font-size: 15px;
+        }
+
+        .copy {
+            font: 600 clamp(1.1rem, 2.6vw, 1.6rem) var(--font);
+            letter-spacing: -0.02em;
+            background: none;
+            border: 0;
+            border-bottom: 2px solid var(--ink);
+            color: var(--ink);
+            padding: 0 0 2px;
+            cursor: pointer;
+        }
+
+        .copy:hover { color: var(--accent); border-color: var(--accent); }
+        .contact-row a { text-decoration: none; color: var(--mid); }
+        .contact-row a:hover { color: var(--ink); }
+
+        footer .in {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding-block: 18px 28px;
+            border-top: 1px solid var(--line);
+            font-size: 13px;
+            color: var(--mid);
+        }
+
+        /* gentle entrance; content is fully visible without it */
+        @media (prefers-reduced-motion: no-preference) {
+            .hero h1, .hero-foot { animation: rise .8s cubic-bezier(.2, .7, .2, 1) both; }
+            .hero-foot { animation-delay: .12s; }
+            @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+            html { scroll-behavior: smooth; }
         }
     </style>
 </head>
 
 <body>
-    <canvas id="particles"></canvas>
-
-    <!-- ==================== NAVIGATION ==================== -->
-    <nav id="navbar">
-        <div class="nav-container">
-            <a href="#hero" class="nav-logo">DH</a>
-            <button class="nav-toggle" aria-label="Toggle navigation">
-                <i class="fas fa-bars"></i>
-            </button>
-            <ul class="nav-links">
-                <li><a href="#hero">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
+    <header class="bar">
+        <div class="in">
+            <a class="name" href="#top">Daniel H. Tsegaye</a>
+            <nav aria-label="Sections">
+                <a href="#work">Work</a>
+                <a href="#projects">Projects</a>
+                <a href="#capabilities">Capabilities</a>
+                <a href="#education">Education</a>
+                <a href="#contact">Contact</a>
+            </nav>
+            <span class="status">Open to senior roles</span>
         </div>
-    </nav>
+    </header>
 
-    <main>
-        <!-- ==================== HERO ==================== -->
-        <section id="hero">
-            <div class="container">
-                <div class="hero-content">
-                    <p class="hero-greeting">Hello, my name is</p>
-                    <h1 class="hero-name">Daniel Habtamu Tsegaye.</h1>
-                    <h2 class="hero-title-line">
-                        <span id="typed-text"></span><span class="cursor">|</span>
-                    </h2>
-                    <p class="hero-desc">
-                        Building performant, scalable web applications with modern frameworks and AI integration.
-                        Currently engineering full-stack solutions and AI-driven platforms at SDL Engineering.
-                    </p>
-                    <div class="hero-buttons">
-                        <a href="#projects" class="btn-primary">
-                            <i class="fas fa-code"></i> View My Work
-                        </a>
-                        <a href="https://t.me/KnightDanny" target="_blank" rel="noopener" class="btn-secondary">
-                            <i class="fab fa-telegram"></i> Get In Touch
-                        </a>
-                    </div>
-                    <div class="hero-socials">
-                        <a href="https://github.com/KnightDanny" target="_blank" rel="noopener" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                        <a href="https://www.linkedin.com/in/dannyhtsegaye/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="mailto:danielhabtamutsegaye@gmail.com" aria-label="Email"><i class="fas fa-envelope"></i></a>
-                    </div>
-                </div>
+    <main id="top">
+        <section class="hero in">
+            <h1>Building products<br><span>people rely on.</span></h1>
+            <div class="hero-foot">
+                <p>I'm Daniel, Head of Engineering at <a href="#work">SDL Engineering</a>. I lead the teams behind Hydrus.ai, Continuum and OncoChat, from architecture and cloud to security and delivery, and I still write a lot of the code.</p>
+                <dl class="facts">
+                    <div><dt>Based in</dt><dd>Addis Ababa, remote</dd></div>
+                    <div><dt>Leading</dt><dd>3 products</dd></div>
+                    <div><dt>Clouds</dt><dd>AWS and GCP</dd></div>
+                    <div><dt>Writing code in</dt><dd>TypeScript, Python</dd></div>
+                </dl>
             </div>
         </section>
 
-        <!-- ==================== ABOUT ==================== -->
-        <section id="about">
-            <div class="container">
-                <div class="about-grid">
-                    <div class="terminal" data-animate>
-                        <div class="terminal-header">
-                            <span class="terminal-dot red"></span>
-                            <span class="terminal-dot yellow"></span>
-                            <span class="terminal-dot green"></span>
-                            <span class="terminal-title">about-daniel.json</span>
-                        </div>
-                        <div class="terminal-body">
-                            <span class="bracket">{</span><br>
-                            &nbsp;&nbsp;<span class="key">"name"</span>: <span class="string">"Daniel Habtamu Tsegaye"</span>,<br>
-                            &nbsp;&nbsp;<span class="key">"role"</span>: <span class="string">"Full Stack Engineer"</span>,<br>
-                            &nbsp;&nbsp;<span class="key">"location"</span>: <span class="string">"Addis Ababa, Ethiopia"</span>,<br>
-                            &nbsp;&nbsp;<span class="key">"company"</span>: <span class="string">"SDL Engineering"</span>,<br>
-                            &nbsp;&nbsp;<span class="key">"interests"</span>: <span class="bracket">[</span><br>
-                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="array-val">"Web Development"</span>,<br>
-                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="array-val">"AI Integration"</span>,<br>
-                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="array-val">"Cloud Architecture"</span>,<br>
-                            &nbsp;&nbsp;&nbsp;&nbsp;<span class="array-val">"Open Source"</span><br>
-                            &nbsp;&nbsp;<span class="bracket">]</span>,<br>
-                            &nbsp;&nbsp;<span class="key">"available_for_hire"</span>: <span class="bool">true</span><br>
-                            <span class="bracket">}</span>
-                        </div>
-                    </div>
+        <!-- ==================== WORK ==================== -->
+        <section class="in" id="work">
+            <div class="cat"><h2>Work I lead</h2><span>2022 &ndash; now &middot; click a row for detail</span></div>
+            <ul class="list">
 
-                    <div class="about-text" data-animate data-animate-delay="2">
-                        <span class="section-label">About Me</span>
-                        <h2>A passionate engineer who turns complex problems into elegant solutions</h2>
-                        <p>
-                            I'm a Full Stack Engineer with a BSc in Software Engineering from Addis Ababa University.
-                            As Head of Development at A2SV, a Google-backed academy, I led teams building products like
-                            AfroChat and Eskalate while mentoring 100+ engineers across 3 countries.
-                        </p>
-                        <p>
-                            Today, I build end-to-end web applications and AI-powered platforms, from React and Next.js
-                            frontends to Python and Node.js backends, all deployed on AWS. I specialize in translating
-                            complex business requirements into scalable digital products.
-                        </p>
-                        <div class="about-stats">
-                            <div class="stat-item">
-                                <span class="stat-number">5+</span>
-                                <span class="stat-label">Years Experience</span>
-                            </div>
-                            <div class="stat-item">
-                                <span class="stat-number">6</span>
-                                <span class="stat-label">Companies</span>
-                            </div>
-                            <div class="stat-item">
-                                <span class="stat-number">100+</span>
-                                <span class="stat-label">Engineers Mentored</span>
-                            </div>
+                <li class="item" data-peek="card" data-bg="#3730a3" data-n="3 products" data-s="Hydrus.ai, Continuum, OncoChat">
+                    <button class="row" aria-expanded="false"><span class="yr">2023&ndash;now</span><span class="nm">SDL Engineering</span><span class="role">Head of Engineering</span><span class="pm" aria-hidden="true"></span></button>
+                    <div class="detail"><div><div class="detail-in">
+                        <div class="body">
+                            <p class="lead">I oversee three products, Hydrus.ai, OncoChat and Continuum, and own technical direction and delivery across all of them.</p>
+                            <h3>Head of Engineering <span>Apr 2024 &ndash; now</span></h3>
+                            <ul>
+                                <li>Led the build of an internal workforce management and analytics platform that replaced a legacy Retool dashboard, cutting its running cost by about 95% (Next.js 15, React 19, TypeScript).</li>
+                                <li>Built an AI natural-language-to-SQL service (Python, GPT-4) behind a Slack slash command, processed asynchronously through Pub/Sub, so non-technical staff can query the database in plain English.</li>
+                                <li>Developed a screenshot pipeline on Cloud Run and Firebase Functions: OCR with Gemini 2.5 Flash, 768-dimension embeddings in pgvector, and semantic search over an HNSW index.</li>
+                                <li>Rewrote the desktop time-tracking agent from Electron to Rust/Tauri, shrinking it from about 150MB to 8MB while keeping background capture, idle detection and auto-updates.</li>
+                            </ul>
+                            <h3>Full Stack Engineer <span>Feb 2023 &ndash; Mar 2024</span></h3>
+                            <ul><li>Full stack engineer on SDL's client projects, primarily Hydrus.ai, building React frontends and Python serverless backends on AWS.</li></ul>
                         </div>
-                    </div>
-                </div>
-            </div>
-        </section>
+                        <div class="side"><div class="tags"><span>Leadership</span><span>Next.js</span><span>Node.js</span><span>Python</span><span>Rust/Tauri</span><span>GCP</span><span>Gemini</span></div></div>
+                    </div></div></div>
+                </li>
 
-        <!-- ==================== EXPERIENCE ==================== -->
-        <section id="experience">
-            <div class="container">
-                <div style="text-align:center; margin-bottom: 3rem;">
-                    <span class="section-label" data-animate>Experience</span>
-                    <h2 class="section-title" data-animate data-animate-delay="1">Where I've Worked</h2>
-                </div>
+                <li class="item" data-peek="card" data-bg="#0f766e" data-n="&minus;40&ndash;60%" data-s="monthly cloud spend on GCP">
+                    <button class="row" aria-expanded="false"><span class="yr">2026&ndash;now</span><span class="nm">Continuum</span><span class="role">Head of Engineering</span><span class="pm" aria-hidden="true"></span></button>
+                    <div class="detail"><div><div class="detail-in">
+                        <div class="body">
+                            <p class="lead">I own architecture, infrastructure and delivery for a multi-tenant learning platform used by universities. Via SDL Engineering.</p>
+                            <ul>
+                                <li>Led the design of an LLM-powered super-admin agent (Claude tool use) with a preview-to-confirm safety gate, idempotency handling and an audit log for every mutating action.</li>
+                                <li>Architected a multi-tenant Django/DRF backend of 12+ modular apps (courses, quizzes, discussions, analytics, payments) with university-scoped data isolation, JWT auth and a full audit trail.</li>
+                                <li>Owned infrastructure as code on GCP with Terraform: reusable Cloud Run, Cloud SQL, Cloud Storage and Secret Manager modules across isolated dev, test and prod, shipped through GitHub Actions and Cloud Build.</li>
+                                <li>Drove a cost-optimization effort (shared dev/test SQL, scale-to-zero Cloud Run) that cut monthly infrastructure spend by 40 to 60% while keeping production high-availability, backups and point-in-time recovery.</li>
+                            </ul>
+                        </div>
+                        <div class="side"><div class="tags"><span>Django REST</span><span>PostgreSQL</span><span>Terraform</span><span>GCP</span><span>React</span><span>Claude API</span></div></div>
+                    </div></div></div>
+                </li>
 
-                <div class="timeline">
-                    <div class="timeline-item" data-animate>
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-header">
-                            <h3>Full Stack & DevOps Engineer</h3>
-                            <span class="timeline-company">Continuum Educational Technologies</span>
-                            <div class="timeline-meta">
-                                <span class="timeline-date"><i class="far fa-calendar"></i>Apr 2026 - Present</span>
-                                <span class="timeline-location"><i class="fas fa-map-marker-alt"></i>Remote</span>
-                            </div>
+                <li class="item" data-peek="card" data-bg="#1e3a8a" data-n="500+ commits" data-s="emissions and ESG platform on AWS">
+                    <button class="row" aria-expanded="false"><span class="yr">2023&ndash;now</span><span class="nm">Hydrus.ai</span><span class="role">Head of Engineering</span><span class="pm" aria-hidden="true"></span></button>
+                    <div class="detail"><div><div class="detail-in">
+                        <div class="body">
+                            <p class="lead">An enterprise sustainability platform for tracking and reporting greenhouse-gas emissions. Via SDL Engineering.</p>
+                            <h3>Head of Engineering <span>Apr 2024 &ndash; now</span></h3>
+                            <ul>
+                                <li>Own technical direction, architecture and delivery for the platform on AWS, and lead the team building it.</li>
+                                <li>On the AI-native rewrite (Next.js 16, Vercel AI SDK with Claude, Postgres via Drizzle), drove a security push across about 25 findings: SQL-injection guards, org-scoped tenancy, fail-closed auth and webhook signature checks.</li>
+                            </ul>
+                            <h3>Full Stack Engineer <span>Feb 2023 &ndash; Mar 2024</span></h3>
+                            <ul>
+                                <li>Lead frontend contributor (500+ commits) on the production React app for GHG Protocol emissions tracking, calculation and reporting.</li>
+                                <li>Built serverless Python services on AWS Lambda and a TypeScript SST stack over MongoDB for data ingestion, calculation and export.</li>
+                                <li>Built data-integrity tooling to audit, reconcile and repair Scope 1, 2 and 3 calculations before client reports shipped.</li>
+                            </ul>
                         </div>
-                        <ul class="timeline-details">
-                            <li>Designed an LLM-powered super-admin agent (Anthropic Claude tool-use) with a preview-to-confirm safety gate, idempotency handling, and an admin audit log for mutating actions like user search and password reset</li>
-                            <li>Built and maintained a multi-tenant Django/DRF backend (12+ modular apps covering courses, quizzes, discussions, analytics, and payments) with university-scoped data isolation, JWT auth, and a full audit trail</li>
-                            <li>Engineered the platform's Infrastructure-as-Code on GCP with Terraform (reusable Cloud Run, Cloud SQL, Cloud Storage, and Secret Manager modules) across isolated dev/test/prod, with CI/CD via GitHub Actions and Cloud Build</li>
-                            <li>Drove a cloud cost-optimization effort (shared dev/test SQL, scale-to-zero Cloud Run) that cut monthly infrastructure spend by 40-60% while preserving prod high-availability, backups, and point-in-time recovery</li>
-                        </ul>
-                        <div class="timeline-tags">
-                            <span class="tag">Django REST</span>
-                            <span class="tag">PostgreSQL</span>
-                            <span class="tag">GCP</span>
-                            <span class="tag">Terraform</span>
-                            <span class="tag">React</span>
-                            <span class="tag">Claude API</span>
-                        </div>
-                    </div>
+                        <div class="side"><div class="tags"><span>React</span><span>Python</span><span>AWS Lambda</span><span>GraphQL</span><span>MongoDB</span><span>Claude API</span></div></div>
+                    </div></div></div>
+                </li>
 
-                    <div class="timeline-item" data-animate data-animate-delay="1">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-header">
-                            <h3>Full Stack & AI Engineer</h3>
-                            <span class="timeline-company">SDL Engineering · Contract</span>
-                            <div class="timeline-meta">
-                                <span class="timeline-date"><i class="far fa-calendar"></i>Nov 2025 - Mar 2026</span>
-                                <span class="timeline-location"><i class="fas fa-map-marker-alt"></i>Remote</span>
-                            </div>
+                <li class="item" data-peek="card" data-bg="#9d174d" data-n="AI agents" data-s="patient outreach with consent gates">
+                    <button class="row" aria-expanded="false"><span class="yr">2025</span><span class="nm">OncoChat</span><span class="role">Head of Engineering</span><span class="pm" aria-hidden="true"></span></button>
+                    <div class="detail"><div><div class="detail-in">
+                        <div class="body">
+                            <p class="lead">Led engineering for an AI patient-outreach and insurance-support platform, July to October 2025. Contract, via SDL Engineering, for Sifnos.</p>
+                            <ul>
+                                <li>Led the design of proactive outreach agents: a channel escalation ladder for unanswered patients, caregiver loop-in for at-risk patients, and a 24-hour outreach budget behind an SMS consent gate.</li>
+                                <li>Led a round of security and privacy hardening: fixed a stored XSS, an IDOR on document confirmation and a patient-name email-injection vector; added per-patient rate limits and email verification.</li>
+                                <li>Directed insurance AI features that ground appeal-letter claims in the source plan documents and filter out off-topic citations.</li>
+                                <li>Oversaw delivery and testing on Next.js 15, TypeScript and Postgres with pgvector, using Vertex AI, Gemini and Genkit, with Jest and Playwright.</li>
+                            </ul>
                         </div>
-                        <ul class="timeline-details">
-                            <li>Built an AI natural-language-to-SQL service (Python, GPT-4) with Slack slash-command integration and asynchronous processing via Pub/Sub, letting non-technical staff query the database conversationally</li>
-                            <li>Developed a screenshot-processing pipeline on Cloud Run (Node.js) and Firebase Cloud Functions: OCR via Gemini 2.5 Flash, 768-dimension embeddings (pgvector), and semantic search over an HNSW index</li>
-                            <li>Replaced a costly Retool dashboard with an in-house Next.js 15 / React 19 / TypeScript build, cutting tooling spend by about 85-95%</li>
-                            <li>Re-engineered the desktop time-tracking agent from Electron to Rust/Tauri, cutting its footprint by about 95% (roughly 150MB to 8MB) while preserving background capture, idle detection, and auto-updates</li>
-                        </ul>
-                        <div class="timeline-tags">
-                            <span class="tag">Next.js</span>
-                            <span class="tag">React 19</span>
-                            <span class="tag">Node.js</span>
-                            <span class="tag">Python</span>
-                            <span class="tag">Rust/Tauri</span>
-                            <span class="tag">GCP</span>
-                        </div>
-                    </div>
+                        <div class="side"><div class="tags"><span>Next.js 15</span><span>TypeScript</span><span>Vertex AI</span><span>Gemini</span><span>Twilio</span><span>pgvector</span></div></div>
+                    </div></div></div>
+                </li>
 
-                    <div class="timeline-item" data-animate data-animate-delay="2">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-header">
-                            <h3>Full Stack Engineer</h3>
-                            <span class="timeline-company">Oncochat · Contract</span>
-                            <div class="timeline-meta">
-                                <span class="timeline-date"><i class="far fa-calendar"></i>Jul 2025 - Oct 2025</span>
-                                <span class="timeline-location"><i class="fas fa-map-marker-alt"></i>Remote</span>
-                            </div>
+                <li class="item" data-peek="card" data-bg="#171717" data-n="100+" data-s="engineers mentored across 3 countries">
+                    <button class="row" aria-expanded="false"><span class="yr">2022&ndash;23</span><span class="nm">A2SV</span><span class="role">Head of Development</span><span class="pm" aria-hidden="true"></span></button>
+                    <div class="detail"><div><div class="detail-in">
+                        <div class="body">
+                            <p class="lead">Africa to Silicon Valley, a Google-backed software engineering academy. Dec 2022 to Nov 2023, Addis Ababa.</p>
+                            <ul>
+                                <li>Led development of AfroChat, a cross-platform AI assistant in Flutter with GPT-4o supporting 140+ languages, and Eskalate, an AI-enabled talent marketplace.</li>
+                                <li>Led development teams and mentored 100+ engineers from three countries in Python, JavaScript, algorithms, data structures and system design.</li>
+                            </ul>
                         </div>
-                        <ul class="timeline-details">
-                            <li>Built proactive AI outreach agents: a channel escalation ladder for unanswered patients, caregiver loop-in for at-risk patients, and a 24-hour outreach budget with an SMS consent gate</li>
-                            <li>Led a wave of security and privacy hardening: fixed a stored XSS, an IDOR on document confirmation, and a patient-name email-injection vector; added per-patient rate limiting and email-verification gating</li>
-                            <li>Developed insurance AI features: grounded appeal-letter coverage claims against source plan documents and filtered off-topic citations to surface the right policy language</li>
-                            <li>Shipped full-stack features and tests on a Next.js 15 / TypeScript / PostgreSQL (pgvector) platform with Vertex AI, Gemini, and Genkit (Jest and Playwright across functional and integration paths)</li>
-                        </ul>
-                        <div class="timeline-tags">
-                            <span class="tag">Next.js 15</span>
-                            <span class="tag">TypeScript</span>
-                            <span class="tag">Vertex AI</span>
-                            <span class="tag">Gemini</span>
-                            <span class="tag">Twilio</span>
-                            <span class="tag">pgvector</span>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item" data-animate data-animate-delay="3">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-header">
-                            <h3>Full Stack Engineer</h3>
-                            <span class="timeline-company">Hydrus.ai</span>
-                            <div class="timeline-meta">
-                                <span class="timeline-date"><i class="far fa-calendar"></i>Mar 2024 - Jun 2025</span>
-                                <span class="timeline-location"><i class="fas fa-map-marker-alt"></i>Remote</span>
-                            </div>
-                        </div>
-                        <ul class="timeline-details">
-                            <li>Lead frontend contributor (500+ commits) on the production React application (AWS Amplify) for greenhouse-gas emissions tracking, calculation, and reporting under the GHG Protocol</li>
-                            <li>Built serverless backend services in Python (AWS Lambda) plus a TypeScript SST stack over MongoDB, handling emissions data ingestion, calculation, and export</li>
-                            <li>Built data-integrity tooling to audit, reconcile, back up, and repair emission calculations (Scope 1/2/3), catching and correcting calculation drift before client reports shipped</li>
-                            <li>On the AI-native rewrite (Next.js 16, Vercel AI SDK with Claude, PostgreSQL via Drizzle), drove a security-hardening initiative across about 25 findings: SQL-injection guards, org-scoped multi-tenant access, fail-closed auth, and webhook signature verification</li>
-                        </ul>
-                        <div class="timeline-tags">
-                            <span class="tag">React</span>
-                            <span class="tag">Python</span>
-                            <span class="tag">AWS</span>
-                            <span class="tag">MongoDB</span>
-                            <span class="tag">Vercel AI SDK</span>
-                            <span class="tag">Claude API</span>
-                        </div>
-                    </div>
-
-                    <div class="timeline-item" data-animate data-animate-delay="1">
-                        <div class="timeline-dot"></div>
-                        <div class="timeline-header">
-                            <h3>Head of Development</h3>
-                            <span class="timeline-company">Africa to Silicon Valley (A2SV)</span>
-                            <div class="timeline-meta">
-                                <span class="timeline-date"><i class="far fa-calendar"></i>Dec 2022 - Nov 2023</span>
-                                <span class="timeline-location"><i class="fas fa-map-marker-alt"></i>Addis Ababa, Ethiopia</span>
-                            </div>
-                        </div>
-                        <ul class="timeline-details">
-                            <li>Spearheaded development of AfroChat, a cross-platform AI assistant built with Flutter/Dart and GPT-4o supporting 140+ languages, and Eskalate, an AI-enabled talent marketplace</li>
-                            <li>Led development teams building scalable digital products across Africa and mentored 100+ software engineers from 3 countries in Python, JavaScript, algorithms, data structures, and system design</li>
-                        </ul>
-                        <div class="timeline-tags">
-                            <span class="tag">Flutter</span>
-                            <span class="tag">Dart</span>
-                            <span class="tag">GPT-4o</span>
-                            <span class="tag">Python</span>
-                            <span class="tag">JavaScript</span>
-                            <span class="tag">Leadership</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ==================== SKILLS ==================== -->
-        <section id="skills">
-            <div class="container">
-                <div style="text-align:center; margin-bottom: 3rem;">
-                    <span class="section-label" data-animate>Skills</span>
-                    <h2 class="section-title" data-animate data-animate-delay="1">Technologies I Work With</h2>
-                </div>
-
-                <div class="skills-grid">
-                    <div class="skill-category" data-animate>
-                        <div class="skill-category-header">
-                            <div class="skill-icon"><i class="fas fa-code"></i></div>
-                            <h3>Languages</h3>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">JavaScript / TypeScript</span><span class="skill-level">95%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" data-level="95"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">Python</span><span class="skill-level">90%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" data-level="90"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">C / C++</span><span class="skill-level">82%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" data-level="82"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">Java / Rust</span><span class="skill-level">78%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" data-level="78"></div></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-category" data-animate data-animate-delay="1">
-                        <div class="skill-category-header">
-                            <div class="skill-icon"><i class="fas fa-layer-group"></i></div>
-                            <h3>Frontend</h3>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">React / Next.js</span><span class="skill-level">92%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" data-level="92"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">React Native / Expo</span><span class="skill-level">85%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" data-level="85"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">TailwindCSS</span><span class="skill-level">90%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" data-level="90"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">HTML5 / CSS3</span><span class="skill-level">95%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" data-level="95"></div></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-category" data-animate data-animate-delay="2">
-                        <div class="skill-category-header">
-                            <div class="skill-icon"><i class="fas fa-server"></i></div>
-                            <h3>Backend</h3>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">Python / Django (DRF)</span><span class="skill-level">90%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" data-level="90"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">Node.js / Express</span><span class="skill-level">85%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" data-level="85"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">Flask / FastAPI</span><span class="skill-level">85%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" data-level="85"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">GraphQL / REST APIs</span><span class="skill-level">88%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" data-level="88"></div></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-category" data-animate data-animate-delay="3">
-                        <div class="skill-category-header">
-                            <div class="skill-icon"><i class="fas fa-brain"></i></div>
-                            <h3>AI & Data</h3>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">Claude API / Vercel AI SDK</span><span class="skill-level">92%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" data-level="92"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">Gemini / Vertex AI / GPT-4</span><span class="skill-level">85%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" data-level="85"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">Prompt Engineering</span><span class="skill-level">90%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" data-level="90"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">Algorithms & DSA</span><span class="skill-level">92%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" data-level="92"></div></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-category" data-animate data-animate-delay="1">
-                        <div class="skill-category-header">
-                            <div class="skill-icon"><i class="fas fa-database"></i></div>
-                            <h3>Databases</h3>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">PostgreSQL / Neon</span><span class="skill-level">88%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" data-level="88"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">MongoDB / DynamoDB</span><span class="skill-level">85%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" data-level="85"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">Prisma / Drizzle ORM</span><span class="skill-level">85%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" data-level="85"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">MySQL / pgvector</span><span class="skill-level">80%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" data-level="80"></div></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-category" data-animate data-animate-delay="2">
-                        <div class="skill-category-header">
-                            <div class="skill-icon"><i class="fas fa-cloud"></i></div>
-                            <h3>Cloud & DevOps</h3>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">AWS (Lambda, S3, Cognito)</span><span class="skill-level">88%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" data-level="88"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">Google Cloud / Firebase</span><span class="skill-level">85%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" data-level="85"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">Terraform / Docker</span><span class="skill-level">82%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" data-level="82"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">CI/CD (GitHub Actions)</span><span class="skill-level">88%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" data-level="88"></div></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-category" data-animate data-animate-delay="3">
-                        <div class="skill-category-header">
-                            <div class="skill-icon"><i class="fas fa-shield-halved"></i></div>
-                            <h3>Auth & Security</h3>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">NextAuth.js / Firebase Auth</span><span class="skill-level">88%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" data-level="88"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">AWS Cognito</span><span class="skill-level">82%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" data-level="82"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">OAuth 2.0 / JWT</span><span class="skill-level">85%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" data-level="85"></div></div>
-                        </div>
-                    </div>
-
-                    <div class="skill-category" data-animate data-animate-delay="1">
-                        <div class="skill-category-header">
-                            <div class="skill-icon"><i class="fas fa-vial"></i></div>
-                            <h3>Testing</h3>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">Jest / Vitest</span><span class="skill-level">85%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" data-level="85"></div></div>
-                        </div>
-                        <div class="skill-item">
-                            <div class="skill-info"><span class="skill-name">Playwright / Cypress</span><span class="skill-level">82%</span></div>
-                            <div class="skill-bar"><div class="skill-fill" data-level="82"></div></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+                        <div class="side"><div class="tags"><span>Flutter</span><span>Dart</span><span>GPT-4o</span><span>Python</span><span>Leadership</span></div></div>
+                    </div></div></div>
+                </li>
+            </ul>
         </section>
 
         <!-- ==================== PROJECTS ==================== -->
-        <section id="projects">
-            <div class="container">
-                <div style="text-align:center; margin-bottom: 3rem;">
-                    <span class="section-label" data-animate>Projects</span>
-                    <h2 class="section-title" data-animate data-animate-delay="1">Things I've Built</h2>
-                </div>
+        <section class="in" id="projects">
+            <div class="cat"><h2>Things I built</h2><span>Side projects, all shipped</span></div>
+            <ul class="list">
 
-                <div class="projects-grid">
-                    <div class="project-card" data-animate>
-                        <div class="project-image">
-                            <div class="project-placeholder" style="background: linear-gradient(135deg, #7c3aed, #2563eb);">
-                                <i class="fas fa-film"></i>
-                            </div>
-                            <div class="project-overlay">
-                                <a href="https://club-5-to-7-website.vercel.app" target="_blank" rel="noopener" class="project-link" aria-label="View live project">
-                                    <i class="fas fa-external-link-alt"></i>
-                                </a>
-                                <a href="https://github.com/KnightDanny/Club-5-to-7-Website" target="_blank" rel="noopener" class="project-link" aria-label="View source on GitHub">
-                                    <i class="fab fa-github"></i>
-                                </a>
-                            </div>
+                <li class="item" data-peek="assets/club-5-to-7.jpg">
+                    <button class="row" aria-expanded="false"><span class="yr">Web</span><span class="nm">Club 5 to 7</span><span class="role">Next.js &middot; Postgres</span><span class="pm" aria-hidden="true"></span></button>
+                    <div class="detail"><div><div class="detail-in">
+                        <div class="body">
+                            <p class="lead">A website for a film club in Addis Ababa.</p>
+                            <ul>
+                                <li>Members sign in with email or Google, RSVP to screenings and browse the club's curated film picks.</li>
+                                <li>A role-based admin panel for running events, deployed with a Neon Postgres database.</li>
+                            </ul>
+                            <div class="links" style="margin-top:14px"><a href="https://5to7.club/home" target="_blank" rel="noopener">Visit 5to7.club &#8599;</a><a href="https://github.com/KnightDanny/Club-5-to-7-Website" target="_blank" rel="noopener">Source &#8599;</a></div>
                         </div>
-                        <div class="project-info">
-                            <h3>Club 5 to 7: Movie Club Platform</h3>
-                            <p>A full-stack movie club web application featuring member authentication (credentials & Google OAuth), event management with RSVP functionality, and a curated movie picks gallery. Includes a role-based admin panel deployed on Vercel with Neon PostgreSQL.</p>
-                            <div class="project-tags">
-                                <span class="tag">Next.js</span>
-                                <span class="tag">TypeScript</span>
-                                <span class="tag">Prisma</span>
-                                <span class="tag">PostgreSQL</span>
-                                <span class="tag">NextAuth.js</span>
-                            </div>
-                        </div>
-                    </div>
+                        <div class="side"><a class="shot" href="https://5to7.club/home" target="_blank" rel="noopener"><img src="assets/club-5-to-7.jpg" alt="Club 5 to 7 home page" loading="lazy"></a><div class="tags"><span>Next.js</span><span>TypeScript</span><span>Prisma</span><span>PostgreSQL</span><span>NextAuth.js</span></div></div>
+                    </div></div></div>
+                </li>
 
-                    <div class="project-card" data-animate data-animate-delay="1">
-                        <div class="project-image">
-                            <div class="project-placeholder" style="background: linear-gradient(135deg, #6366f1, #06b6d4);">
-                                <i class="fas fa-wallet"></i>
-                            </div>
-                            <div class="project-overlay">
-                                <a href="https://github.com/KnightDanny/finance-and-transactions-tracker/releases/latest" target="_blank" rel="noopener" class="project-link" aria-label="Download APK">
-                                    <i class="fas fa-download"></i>
-                                </a>
-                                <a href="https://github.com/KnightDanny/finance-and-transactions-tracker" target="_blank" rel="noopener" class="project-link" aria-label="View source on GitHub">
-                                    <i class="fab fa-github"></i>
-                                </a>
-                            </div>
+                <li class="item" data-peek="assets/p2p-price-tracker.jpg">
+                    <button class="row" aria-expanded="false"><span class="yr">Web</span><span class="nm">P2P Price Tracker</span><span class="role">Python &middot; Flask</span><span class="pm" aria-hidden="true"></span></button>
+                    <div class="detail"><div><div class="detail-in">
+                        <div class="body">
+                            <p class="lead">Live peer-to-peer crypto prices from Binance, Bybit, OKX and MEXC, side by side.</p>
+                            <ul>
+                                <li>A multi-threaded polling engine fetches and normalizes P2P market data from four exchanges.</li>
+                                <li>A dashboard shows best buy and sell prices and the spread in ETB, USD or EUR.</li>
+                            </ul>
+                            <div class="links" style="margin-top:14px"><a href="https://p2p-price-fetch.onrender.com/" target="_blank" rel="noopener">Open the tracker &#8599;</a><a href="https://github.com/KnightDanny/p2p-price-fetch" target="_blank" rel="noopener">Source &#8599;</a></div>
                         </div>
-                        <div class="project-info">
-                            <h3>Finance &amp; Transactions Tracker</h3>
-                            <p>An offline, privacy-first Android app that turns bank SMS into budgets, net worth, and balance reconciliation for Ethiopian banks (CBE &amp; TeleBirr). Features automatic SMS parsing, a multi-account dashboard, and passcode/biometric lock.</p>
-                            <div class="project-tags">
-                                <span class="tag">React Native</span>
-                                <span class="tag">Expo</span>
-                                <span class="tag">Drizzle ORM</span>
-                                <span class="tag">Kotlin</span>
-                                <span class="tag">SQLite</span>
-                            </div>
-                        </div>
-                    </div>
+                        <div class="side"><a class="shot" href="https://p2p-price-fetch.onrender.com/" target="_blank" rel="noopener"><img src="assets/p2p-price-tracker.jpg" alt="P2P Price Tracker dashboard" loading="lazy"></a><div class="tags"><span>Python</span><span>Flask</span><span>JavaScript</span><span>REST APIs</span><span>Render</span></div></div>
+                    </div></div></div>
+                </li>
 
-                    <div class="project-card" data-animate data-animate-delay="2">
-                        <div class="project-image">
-                            <div class="project-placeholder" style="background: linear-gradient(135deg, #10b981, #3b82f6);">
-                                <i class="fas fa-bullseye"></i>
-                            </div>
-                            <div class="project-overlay">
-                                <a href="https://github.com/KnightDanny/focusflow" target="_blank" rel="noopener" class="project-link" aria-label="View source on GitHub">
-                                    <i class="fab fa-github"></i>
-                                </a>
-                            </div>
+                <li class="item" data-peek="card" data-bg="#065f46" data-n="Offline" data-s="bank SMS to budgets, on Android">
+                    <button class="row" aria-expanded="false"><span class="yr">Android</span><span class="nm">Finance Tracker</span><span class="role">React Native &middot; SQLite</span><span class="pm" aria-hidden="true"></span></button>
+                    <div class="detail"><div><div class="detail-in">
+                        <div class="body">
+                            <p class="lead">A privacy-first Android app that turns bank SMS into budgets, net worth and balance reconciliation for CBE and TeleBirr.</p>
+                            <ul>
+                                <li>Parses incoming bank SMS automatically, with a multi-account dashboard.</li>
+                                <li>Works fully offline, behind a passcode or biometric lock.</li>
+                            </ul>
+                            <div class="links" style="margin-top:14px"><a href="https://github.com/KnightDanny/finance-and-transactions-tracker/releases/latest" target="_blank" rel="noopener">Download the APK &#8599;</a><a href="https://github.com/KnightDanny/finance-and-transactions-tracker" target="_blank" rel="noopener">Source &#8599;</a></div>
                         </div>
-                        <div class="project-info">
-                            <h3>FocusFlow: Productivity App</h3>
-                            <p>A productivity web app for focused work and study: Pomodoro and deep-focus timers with ambient sounds, task and project management, a calendar, and analytics. Built with the Next.js App Router and a Prisma/PostgreSQL backend.</p>
-                            <div class="project-tags">
-                                <span class="tag">Next.js</span>
-                                <span class="tag">TypeScript</span>
-                                <span class="tag">Prisma</span>
-                                <span class="tag">Auth.js</span>
-                                <span class="tag">Tailwind CSS</span>
-                            </div>
-                        </div>
-                    </div>
+                        <div class="side"><div class="tags"><span>React Native</span><span>Expo</span><span>Drizzle ORM</span><span>Kotlin</span><span>SQLite</span></div></div>
+                    </div></div></div>
+                </li>
 
-                    <div class="project-card" data-animate data-animate-delay="3">
-                        <div class="project-image">
-                            <div class="project-placeholder" style="background: linear-gradient(135deg, #f59e0b, #ef4444);">
-                                <i class="fas fa-chart-line"></i>
-                            </div>
-                            <div class="project-overlay">
-                                <a href="https://p2p-price-fetch.onrender.com/" target="_blank" rel="noopener" class="project-link" aria-label="View live project">
-                                    <i class="fas fa-external-link-alt"></i>
-                                </a>
-                                <a href="https://github.com/KnightDanny/p2p-price-fetch" target="_blank" rel="noopener" class="project-link" aria-label="View source on GitHub">
-                                    <i class="fab fa-github"></i>
-                                </a>
-                            </div>
+                <li class="item" data-peek="card" data-bg="#7c2d12" data-n="Focus" data-s="timers, tasks and analytics">
+                    <button class="row" aria-expanded="false"><span class="yr">Web</span><span class="nm">FocusFlow</span><span class="role">Next.js &middot; Prisma</span><span class="pm" aria-hidden="true"></span></button>
+                    <div class="detail"><div><div class="detail-in">
+                        <div class="body">
+                            <p class="lead">A productivity app for focused work and study.</p>
+                            <ul>
+                                <li>Pomodoro and deep-focus timers with ambient sounds.</li>
+                                <li>Tasks and projects, a calendar, and analytics of where the time went.</li>
+                            </ul>
+                            <div class="links" style="margin-top:14px"><a href="https://github.com/KnightDanny/focusflow" target="_blank" rel="noopener">Source &#8599;</a></div>
                         </div>
-                        <div class="project-info">
-                            <h3>P2P Price Tracker</h3>
-                            <p>A real-time cryptocurrency price aggregator that fetches and normalizes P2P market data across four major exchanges (Binance, Bybit, OKX, MEXC). Features a multi-threaded backend polling engine with a responsive dashboard, supporting multiple fiat currencies and live spread analysis.</p>
-                            <div class="project-tags">
-                                <span class="tag">Python</span>
-                                <span class="tag">Flask</span>
-                                <span class="tag">JavaScript</span>
-                                <span class="tag">REST APIs</span>
-                                <span class="tag">Render</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                        <div class="side"><div class="tags"><span>Next.js</span><span>TypeScript</span><span>Prisma</span><span>Auth.js</span><span>Tailwind CSS</span></div></div>
+                    </div></div></div>
+                </li>
+            </ul>
+        </section>
+
+        <!-- ==================== CAPABILITIES ==================== -->
+        <section class="in" id="capabilities">
+            <div class="cat"><h2>Capabilities</h2><span>What I use, and where</span></div>
+            <div class="caps">
+                <div><h3>Leadership</h3><p>Technical direction, engineering management, architecture reviews, mentoring. Three products at SDL, 100+ engineers at A2SV.</p></div>
+                <div><h3>Frontend</h3><p>TypeScript, React, Next.js, Tailwind, React Native. Hydrus.ai, OncoChat, SDL's internal platform, Club 5 to 7.</p></div>
+                <div><h3>Backend</h3><p>Python, Django/DRF, Node.js, GraphQL, Flask. Continuum's 12-app backend, Hydrus.ai on AppSync.</p></div>
+                <div><h3>AI systems</h3><p>Claude, Gemini, Vertex AI, GPT-4, pgvector. Agents with confirm gates, grounded outputs, semantic search.</p></div>
+                <div><h3>Cloud and DevOps</h3><p>AWS Lambda and Cognito, GCP Cloud Run and Cloud SQL, Terraform, Docker, GitHub Actions.</p></div>
+                <div><h3>Data and security</h3><p>Postgres, MongoDB, DynamoDB, Prisma, Drizzle. Multi-tenant isolation, OAuth/JWT, security reviews.</p></div>
             </div>
         </section>
 
         <!-- ==================== EDUCATION ==================== -->
-        <section id="education">
-            <div class="container">
-                <div style="text-align:center; margin-bottom: 3rem;">
-                    <span class="section-label" data-animate>Education</span>
-                    <h2 class="section-title" data-animate data-animate-delay="1">Where I Learned</h2>
-                </div>
-
-                <div class="education-grid">
-                    <div class="education-card" data-animate>
-                        <div class="education-icon">
-                            <i class="fas fa-graduation-cap"></i>
-                        </div>
-                        <div class="education-content">
-                            <span class="education-date">Sep 2020 - Jun 2023</span>
-                            <h3>BSc in Software Engineering</h3>
-                            <span class="education-institution">Addis Ababa University</span>
-                            <p>Relevant coursework in Data Structures & Algorithms, Software Architecture, Database Management Systems, Artificial Intelligence, and Distributed Systems.</p>
-                        </div>
-                    </div>
-
-                    <div class="education-card" data-animate data-animate-delay="1">
-                        <div class="education-icon">
-                            <i class="fas fa-code"></i>
-                        </div>
-                        <div class="education-content">
-                            <span class="education-date">Dec 2021 - Nov 2022</span>
-                            <h3>Africa to Silicon Valley (A2SV)</h3>
-                            <span class="education-institution">Google-backed Software Engineering Academy</span>
-                            <p>Selected for a competitive academy training top African university students. Mastered core data structures and algorithms by solving over 500 complex challenges on LeetCode and Codeforces.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <section class="in" id="education">
+            <div class="cat"><h2>Education</h2><span>Degrees and certificates</span></div>
+            <ul class="edu">
+                <li><span class="yr">2018&ndash;2022</span><span><b>BSc in Software Engineering</b><small>Data structures and algorithms, software architecture, databases, AI, distributed systems</small></span><span class="where">Addis Ababa University</span></li>
+                <li><span class="yr">2021&ndash;2022</span><span><b>A2SV Academy</b><small>Competitive Google-backed academy. 500+ algorithm problems on LeetCode and Codeforces</small></span><span class="where">Africa to Silicon Valley</span></li>
+                <li><span class="yr">2024&ndash;2025</span><span><b>CS50x</b><small>Introduction to computer science, certificate of completion</small></span><span class="where">Harvard University</span></li>            </ul>
         </section>
 
         <!-- ==================== CONTACT ==================== -->
-        <section id="contact">
-            <div class="container">
-                <div class="contact-content" data-animate>
-                    <span class="section-label">Get In Touch</span>
-                    <h2>Let's Build Something Together</h2>
-                    <p>
-                        I'm currently open to new opportunities and interesting projects.
-                        Whether you have a question or just want to say hello, my inbox is always open.
-                    </p>
-                    <a href="https://t.me/KnightDanny" target="_blank" rel="noopener" class="contact-btn">
-                        <i class="fab fa-telegram"></i> Say Hello
-                    </a>
-                    <div class="contact-socials">
-                        <a href="https://github.com/KnightDanny" target="_blank" rel="noopener" class="social-circle" aria-label="GitHub">
-                            <i class="fab fa-github"></i>
-                        </a>
-                        <a href="https://www.linkedin.com/in/dannyhtsegaye/" target="_blank" rel="noopener" class="social-circle" aria-label="LinkedIn">
-                            <i class="fab fa-linkedin-in"></i>
-                        </a>
-                        <a href="mailto:danielhabtamutsegaye@gmail.com" class="social-circle" aria-label="Email">
-                            <i class="fas fa-envelope"></i>
-                        </a>
-                        <a href="tel:+447782262520" class="social-circle" aria-label="Phone">
-                            <i class="fas fa-phone"></i>
-                        </a>
-                    </div>
-                </div>
+        <section class="in contact" id="contact">
+            <h2>Have a hard problem?<br><span>Let's talk.</span></h2>
+            <div class="contact-row">
+                <button class="copy" type="button" data-email="danielhabtamutsegaye@gmail.com">Copy my email</button>
+                <a href="https://t.me/KnightDanny" target="_blank" rel="noopener">Telegram @KnightDanny &#8599;</a>
+                <a href="https://www.linkedin.com/in/dannyhtsegaye/" target="_blank" rel="noopener">LinkedIn &#8599;</a>
+                <a href="https://github.com/KnightDanny" target="_blank" rel="noopener">GitHub &#8599;</a>
             </div>
         </section>
     </main>
 
-    <!-- ==================== FOOTER ==================== -->
     <footer>
-        <p>Designed & Built by Daniel Habtamu Tsegaye</p>
-        <p class="footer-tech">Built with vanilla HTML, CSS & JavaScript</p>
+        <div class="in"><span>&copy; 2026 Daniel H. Tsegaye</span><span>Addis Ababa &middot; working remotely</span></div>
     </footer>
 
+    <div class="peek" id="peek" aria-hidden="true"></div>
+
     <script>
-        /* ==================== TYPING EFFECT ==================== */
-        const typedTextEl = document.getElementById('typed-text');
-        const phrases = [
-            'Full Stack Engineer.',
-            'AI Integration Specialist.',
-            'Cloud Architect.',
-            'Problem Solver.'
-        ];
-        let phraseIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-        let typingSpeed = 100;
+        const peek = document.getElementById('peek');
 
-        function type() {
-            const currentPhrase = phrases[phraseIndex];
+        /* Expand and collapse rows */
+        document.querySelectorAll('.item .row').forEach(row => {
+            row.addEventListener('click', () => {
+                const item = row.closest('.item');
+                const open = item.classList.toggle('open');
+                row.setAttribute('aria-expanded', open);
+                if (open) peek.classList.remove('on');
+            });
+        });
 
-            if (isDeleting) {
-                typedTextEl.textContent = currentPhrase.substring(0, charIndex - 1);
-                charIndex--;
-                typingSpeed = 50;
+        /* Floating preview that follows the cursor */
+        if (window.matchMedia('(hover: hover)').matches) {
+            document.querySelectorAll('.item').forEach(item => {
+                const row = item.querySelector('.row');
+                row.addEventListener('mouseenter', () => {
+                    if (item.classList.contains('open')) return;
+                    const v = item.dataset.peek;
+                    peek.innerHTML = v === 'card'
+                        ? '<div class="card" style="background:' + item.dataset.bg + '"><b>' + item.dataset.n + '</b><span>' + item.dataset.s + '</span></div>'
+                        : '<img src="' + v + '" alt="">';
+                    peek.classList.add('on');
+                });
+                row.addEventListener('mouseleave', () => peek.classList.remove('on'));
+            });
+            window.addEventListener('pointermove', e => {
+                peek.style.left = Math.min(e.clientX + 190, window.innerWidth - 170) + 'px';
+                peek.style.top = e.clientY + 'px';
+            }, { passive: true });
+        }
+
+        /* Copy email, falling back to showing it */
+        const copyBtn = document.querySelector('.copy');
+        copyBtn.addEventListener('click', () => {
+            const email = copyBtn.dataset.email;
+            const done = () => { copyBtn.textContent = 'Copied to clipboard'; setTimeout(() => copyBtn.textContent = 'Copy my email', 1800); };
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(email).then(done, () => { copyBtn.textContent = email; });
             } else {
-                typedTextEl.textContent = currentPhrase.substring(0, charIndex + 1);
-                charIndex++;
-                typingSpeed = 100;
+                copyBtn.textContent = email;
             }
-
-            if (!isDeleting && charIndex === currentPhrase.length) {
-                typingSpeed = 2000;
-                isDeleting = true;
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                phraseIndex = (phraseIndex + 1) % phrases.length;
-                typingSpeed = 500;
-            }
-
-            setTimeout(type, typingSpeed);
-        }
-
-        setTimeout(type, 800);
-
-        /* ==================== INTERSECTION OBSERVER (SCROLL ANIMATIONS) ==================== */
-        const observerOptions = {
-            threshold: 0.15,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('[data-animate]').forEach(el => {
-            observer.observe(el);
         });
-
-        /* ==================== SKILL BAR ANIMATION ==================== */
-        const skillObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.querySelectorAll('.skill-fill').forEach((bar, i) => {
-                        setTimeout(() => {
-                            bar.style.width = bar.getAttribute('data-level') + '%';
-                        }, i * 100);
-                    });
-                    skillObserver.unobserve(entry.target);
-                }
-            });
-        }, { threshold: 0.3 });
-
-        document.querySelectorAll('.skill-category').forEach(cat => {
-            skillObserver.observe(cat);
-        });
-
-        /* ==================== NAVBAR SCROLL & ACTIVE SECTION ==================== */
-        const navbar = document.getElementById('navbar');
-        const sections = document.querySelectorAll('section[id]');
-        const navLinks = document.querySelectorAll('.nav-links a');
-
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        }, { passive: true });
-
-        const sectionObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    navLinks.forEach(link => link.classList.remove('active'));
-                    const activeLink = document.querySelector('.nav-links a[href="#' + entry.target.id + '"]');
-                    if (activeLink) activeLink.classList.add('active');
-                }
-            });
-        }, { threshold: 0.3, rootMargin: '-70px 0px 0px 0px' });
-
-        sections.forEach(section => sectionObserver.observe(section));
-
-        /* ==================== MOBILE NAV TOGGLE ==================== */
-        const navToggle = document.querySelector('.nav-toggle');
-        const navLinksContainer = document.querySelector('.nav-links');
-
-        navToggle.addEventListener('click', () => {
-            navLinksContainer.classList.toggle('open');
-            const icon = navToggle.querySelector('i');
-            icon.classList.toggle('fa-bars');
-            icon.classList.toggle('fa-xmark');
-        });
-
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinksContainer.classList.remove('open');
-                const icon = navToggle.querySelector('i');
-                icon.classList.add('fa-bars');
-                icon.classList.remove('fa-xmark');
-            });
-        });
-
-        /* ==================== PARALLAX HERO ==================== */
-        const hero = document.getElementById('hero');
-        window.addEventListener('scroll', () => {
-            const scrolled = window.scrollY;
-            if (scrolled < window.innerHeight) {
-                hero.style.transform = 'translateY(' + (scrolled * 0.3) + 'px)';
-                hero.style.opacity = 1 - (scrolled / window.innerHeight);
-            }
-        }, { passive: true });
-
-        /* ==================== PARTICLE CANVAS ==================== */
-        const canvas = document.getElementById('particles');
-        const ctx = canvas.getContext('2d');
-
-        let particleCount = window.innerWidth < 768 ? 30 : 60;
-        let connectionDist = window.innerWidth < 768 ? 100 : 150;
-
-        function resize() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        resize();
-        window.addEventListener('resize', () => {
-            resize();
-            particleCount = window.innerWidth < 768 ? 30 : 60;
-            connectionDist = window.innerWidth < 768 ? 100 : 150;
-            initParticles();
-        });
-
-        let particles = [];
-
-        class Particle {
-            constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.vx = (Math.random() - 0.5) * 0.5;
-                this.vy = (Math.random() - 0.5) * 0.5;
-                this.radius = Math.random() * 1.5 + 0.5;
-            }
-            update() {
-                this.x += this.vx;
-                this.y += this.vy;
-                if (this.x < 0 || this.x > canvas.width) this.vx *= -1;
-                if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
-            }
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
-                ctx.fillStyle = 'rgba(100, 255, 218, 0.3)';
-                ctx.fill();
-            }
-        }
-
-        function initParticles() {
-            particles = [];
-            for (let i = 0; i < particleCount; i++) {
-                particles.push(new Particle());
-            }
-        }
-        initParticles();
-
-        function animate() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-            particles.forEach(p => {
-                p.update();
-                p.draw();
-            });
-
-            const connDistSq = connectionDist * connectionDist;
-            for (let i = 0; i < particles.length; i++) {
-                for (let j = i + 1; j < particles.length; j++) {
-                    const dx = particles[i].x - particles[j].x;
-                    const dy = particles[i].y - particles[j].y;
-                    const distSq = dx * dx + dy * dy;
-
-                    if (distSq < connDistSq) {
-                        const dist = Math.sqrt(distSq);
-                        ctx.beginPath();
-                        ctx.moveTo(particles[i].x, particles[i].y);
-                        ctx.lineTo(particles[j].x, particles[j].y);
-                        ctx.strokeStyle = 'rgba(100, 255, 218, ' + (0.08 * (1 - dist / connectionDist)) + ')';
-                        ctx.lineWidth = 0.5;
-                        ctx.stroke();
-                    }
-                }
-            }
-
-            requestAnimationFrame(animate);
-        }
-
-        animate();
     </script>
 </body>
 
