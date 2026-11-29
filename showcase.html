@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="description" content="Daniel Habtamu Tsegaye, Head of Engineering at SDL Engineering. Leading Hydrus.ai, Continuum and OncoChat.">
+    <title>Daniel H. Tsegaye | Head of Engineering</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f0f12;
+            --bg-soft: #16161b;
+            --fg: #f4f4f6;
+            --body: #b8b8c2;
+            --mid: #82828e;
+            --line: rgba(255, 255, 255, .1);
+            --accent: #00e5ff;
+            --accent-ink: #06121a;
+            --device: #2a2a31;
+            --device-edge: #3a3a43;
+            --sans: 'Sora', -apple-system, 'Segoe UI', sans-serif;
+            --mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+            --rail: 76px;
+            --ease: cubic-bezier(.16, 1, .3, 1);
+            color-scheme: dark;
+        }
+
+        [data-theme="light"] {
+            --bg: #f3f3f0;
+            --bg-soft: #e9e9e4;
+            --fg: #121216;
+            --body: #3d3d45;
+            --mid: #6a6a73;
+            --line: rgba(0, 0, 0, .1);
+            --accent: #0a7f8f;
+            --accent-ink: #ffffff;
+            --device: #d4d4d8;
+            --device-edge: #c2c2c8;
+            color-scheme: light;
+        }
+
+        * { box-sizing: border-box; }
+        html { -webkit-text-size-adjust: 100%; }
+        body { margin: 0; background: var(--bg); color: var(--fg); font: 300 17px/1.65 var(--sans); overflow-x: hidden; transition: background .4s ease, color .4s ease; }
+        a { color: inherit; }
+        :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+        ::selection { background: var(--accent); color: var(--accent-ink); }
+
+        /* ================= RAIL NAV ================= */
+        .rail {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: var(--rail);
+            z-index: 50;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding: 28px 0 24px;
+        }
+
+        .mono-logo {
+            width: 44px;
+            height: 44px;
+            display: grid;
+            place-items: center;
+            text-decoration: none;
+            font: 600 15px var(--mono);
+            letter-spacing: -.02em;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            transition: border-color .3s, color .3s;
+        }
+
+        .mono-logo:hover { border-color: var(--accent); color: var(--accent); }
+
+        .rail nav { display: flex; flex-direction: column; gap: 4px; }
+
+        .rail nav a {
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+            text-decoration: none;
+            font: 500 12px var(--mono);
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: var(--mid);
+            padding: 14px 10px;
+            position: relative;
+            transition: color .3s;
+        }
+
+        .rail nav a::after {
+            content: "";
+            position: absolute;
+            right: 2px;
+            top: 50%;
+            width: 2px;
+            height: 0;
+            background: var(--accent);
+            transform: translateY(-50%);
+            transition: height .4s var(--ease);
+        }
+
+        .rail nav a:hover, .rail nav a.on { color: var(--fg); }
+        .rail nav a.on::after { height: 60%; }
+
+        .rail .tools { display: flex; flex-direction: column; gap: 14px; align-items: center; }
+        .rail .tools a, .rail .tools button { color: var(--mid); background: none; border: 0; cursor: pointer; padding: 4px; display: grid; place-items: center; transition: color .3s, transform .3s var(--ease); }
+        .rail .tools a:hover, .rail .tools button:hover { color: var(--accent); transform: translateY(-2px); }
+        .rail svg { width: 20px; height: 20px; display: block; }
+
+        @media (max-width: 820px) {
+            :root { --rail: 0px; }
+            .rail {
+                inset: 0 0 auto 0;
+                width: auto;
+                height: 64px;
+                flex-direction: row;
+                padding: 0 max(18px, env(safe-area-inset-left));
+                background: color-mix(in srgb, var(--bg) 82%, transparent);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                border-bottom: 1px solid var(--line);
+            }
+            .rail nav { display: none; }
+            .rail .tools { flex-direction: row; }
+        }
+
+        main { margin-left: var(--rail); }
+
+        .wrap { max-width: 1180px; margin: 0 auto; padding-inline: max(22px, env(safe-area-inset-left)) max(22px, env(safe-area-inset-right)); }
+
+        /* ================= HERO ================= */
+        .hero { position: relative; min-height: 100svh; display: flex; align-items: center; overflow: hidden; }
+        #sphere { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+        .hero-copy { position: relative; z-index: 2; pointer-events: none; max-width: none; margin: 0; padding-left: clamp(24px, 6vw, 120px); }
+        /* narrow screens: the scene gets its own band above the text (height set from JS) */
+        .hero.stacked { align-items: flex-start; padding-top: calc(var(--scene-top, 40px) + var(--scene-h, 300px) + 12px); padding-bottom: 130px; }
+        .hero-copy a, .hero-copy button { pointer-events: auto; }
+
+        .eyebrow { font: 500 14px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mid); }
+
+        .hero h1 {
+            margin: 18px 0 0;
+            font: 600 clamp(3rem, 7vw, 6.6rem)/0.94 var(--sans);
+            letter-spacing: -0.045em;
+        }
+
+        .hero h1 .swap { display: block; color: var(--accent); min-height: 1.05em; margin-top: .2em; line-height: 1; }
+        .hero h1 .swap .cursor { display: inline-block; width: .06em; height: .8em; background: var(--accent); margin-left: .06em; vertical-align: baseline; animation: blink 1s steps(1) infinite; }
+        @keyframes blink { 50% { opacity: 0; } }
+
+        .hero p.sub { margin: 28px 0 0; max-width: 44ch; color: var(--body); font-size: 1.08rem; }
+
+        .scroll-cue {
+            position: absolute;
+            z-index: 2;
+            left: 50%;
+            bottom: 34px;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            font: 500 11px var(--mono);
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--mid);
+        }
+
+        .scroll-cue span { width: 22px; height: 36px; border: 2px solid var(--mid); border-radius: 12px; position: relative; }
+        .scroll-cue span::after { content: ""; position: absolute; left: 50%; top: 7px; width: 4px; height: 7px; border-radius: 2px; background: var(--mid); transform: translateX(-50%); animation: wheel 1.8s var(--ease) infinite; }
+        @keyframes wheel { 0% { opacity: 0; transform: translate(-50%, 0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, 12px); } }
+
+        /* ================= SECTION HEADS ================= */
+        .section { padding-block: clamp(90px, 13vw, 170px) 0; }
+
+        .section-head { display: flex; align-items: center; gap: 18px; margin-bottom: clamp(40px, 7vw, 90px); }
+        .section-head .eyebrow { color: var(--accent); }
+        .section-head::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+        /* ================= PROJECT PANELS ================= */
+        .panel {
+            display: grid;
+            grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.25fr);
+            gap: clamp(32px, 6vw, 90px);
+            align-items: center;
+            min-height: 78vh;
+            padding-block: 40px clamp(80px, 10vw, 140px);
+        }
+
+        .panel.flip { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.9fr); }
+        .panel.flip .copy { order: 2; }
+
+        @media (max-width: 920px) {
+            .panel, .panel.flip { grid-template-columns: 1fr; min-height: 0; }
+            .panel.flip .copy { order: 0; }
+        }
+
+        .copy .index { font: 500 14px var(--mono); color: var(--mid); display: flex; align-items: center; gap: 12px; }
+        .copy .index::before { content: ""; width: 34px; height: 1px; background: var(--accent); }
+
+        .copy h2 { margin: 18px 0 0; font: 600 clamp(2rem, 4.2vw, 3.4rem)/1.04 var(--sans); letter-spacing: -0.035em; text-wrap: balance; }
+        .copy .role { margin: 14px 0 0; font: 500 13.5px var(--mono); color: var(--accent); letter-spacing: .04em; }
+        .copy p { margin: 18px 0 0; color: var(--body); max-width: 48ch; }
+
+        .copy ul { margin: 22px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; max-width: 50ch; }
+        .copy li { position: relative; padding-left: 22px; font-size: 15px; color: var(--body); }
+        .copy li::before { content: ""; position: absolute; left: 0; top: 11px; width: 10px; height: 1px; background: var(--accent); }
+
+        .stack { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; }
+        .stack span { font: 500 12px var(--mono); padding: 6px 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--body); }
+
+        .btn {
+            margin-top: 30px;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 14px 22px;
+            border-radius: 999px;
+            background: var(--accent);
+            color: var(--accent-ink);
+            text-decoration: none;
+            font: 600 15px var(--sans);
+            border: 0;
+            cursor: pointer;
+            transition: transform .35s var(--ease), box-shadow .35s var(--ease);
+        }
+
+        .btn:hover { transform: translateY(-3px); box-shadow: 0 16px 40px -14px var(--accent); }
+        .btn svg { width: 16px; height: 16px; transition: transform .35s var(--ease); }
+        .btn:hover svg { transform: translateX(4px); }
+        .btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--line); }
+        .btn.ghost:hover { border-color: var(--accent); box-shadow: none; }
+
+        /* ---------- laptop ---------- */
+        .stage { perspective: 1800px; display: grid; place-items: center; }
+
+        .laptop {
+            width: 100%;
+            max-width: 720px;
+            transform: rotateX(8deg) rotateY(-14deg) rotateZ(1deg);
+            transform-style: preserve-3d;
+            transition: transform 1.2s var(--ease);
+        }
+
+        .panel.flip .laptop { transform: rotateX(8deg) rotateY(14deg) rotateZ(-1deg); }
+        .panel.visible .laptop, .panel.flip.visible .laptop { transform: rotateX(4deg) rotateY(-6deg); }
+        .panel.flip.visible .laptop { transform: rotateX(4deg) rotateY(6deg); }
+
+        .lid {
+            background: linear-gradient(180deg, var(--device-edge), var(--device));
+            border-radius: 18px 18px 6px 6px;
+            padding: 3.2% 3.2% 4.2%;
+            box-shadow: 0 50px 90px -40px rgba(0, 0, 0, .7), inset 0 0 0 1px rgba(255, 255, 255, .06);
+            position: relative;
+        }
+
+        .lid::before { content: ""; position: absolute; top: 1.4%; left: 50%; width: 6px; height: 6px; border-radius: 50%; background: #0b0b0d; transform: translateX(-50%); }
+
+        .screen { aspect-ratio: 16 / 10; border-radius: 4px; overflow: hidden; background: #000; position: relative; }
+        .screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+
+        .base {
+            height: 14px;
+            margin: 0 -7%;
+            background: linear-gradient(180deg, var(--device-edge), var(--device) 60%, #1b1b20);
+            border-radius: 0 0 14px 14px;
+            position: relative;
+            box-shadow: 0 30px 50px -18px rgba(0, 0, 0, .6);
+        }
+
+        .base::before { content: ""; position: absolute; left: 50%; top: 0; width: 16%; height: 6px; background: rgba(0, 0, 0, .25); border-radius: 0 0 8px 8px; transform: translateX(-50%); }
+
+        /* ---------- phone ---------- */
+        .phone {
+            width: min(300px, 70%);
+            aspect-ratio: 9 / 19;
+            border-radius: 44px;
+            padding: 12px;
+            background: linear-gradient(160deg, var(--device-edge), var(--device));
+            box-shadow: 0 50px 90px -40px rgba(0, 0, 0, .75), inset 0 0 0 1px rgba(255, 255, 255, .06);
+            transform: rotate(-6deg) translateY(10px);
+            transition: transform 1.2s var(--ease);
+        }
+
+        .panel.visible .phone { transform: rotate(-3deg); }
+        .phone .screen { aspect-ratio: auto; height: 100%; border-radius: 34px; }
+
+        /* ---------- product title cards (shown on screens of products without public screenshots) ---------- */
+        .card {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 7% 7.5%;
+            color: #fff;
+            overflow: hidden;
+        }
+
+        .card::before { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 90% at 85% 10%, rgba(255, 255, 255, .22), transparent 55%); }
+        .card .top { position: relative; display: flex; justify-content: space-between; align-items: center; font: 500 clamp(9px, 1.2vw, 13px) var(--mono); letter-spacing: .1em; text-transform: uppercase; opacity: .85; }
+        .card .mid { position: relative; }
+        .card .mid b { display: block; font: 600 clamp(1.6rem, 4.4vw, 3.6rem)/0.95 var(--sans); letter-spacing: -0.04em; }
+        .card .mid span { display: block; margin-top: 10px; font-size: clamp(11px, 1.3vw, 15px); opacity: .85; max-width: 32ch; }
+        .card .bot { position: relative; display: flex; gap: clamp(12px, 3vw, 30px); flex-wrap: wrap; }
+        .card .bot div { font: 500 clamp(9px, 1.1vw, 12px) var(--mono); text-transform: uppercase; letter-spacing: .08em; opacity: .75; }
+        .card .bot div strong { display: block; font: 600 clamp(1rem, 2.2vw, 1.7rem) var(--sans); letter-spacing: -0.02em; text-transform: none; opacity: 1; margin-top: 2px; }
+        .card .lines { position: absolute; inset: 0; opacity: .14; background-image: linear-gradient(rgba(255,255,255,.6) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.6) 1px, transparent 1px); background-size: 44px 44px; mask-image: linear-gradient(200deg, #000, transparent 65%); -webkit-mask-image: linear-gradient(200deg, #000, transparent 65%); }
+
+        /* ================= SMALL PROJECTS ================= */
+        .minis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; padding-bottom: 20px; }
+        @media (max-width: 720px) { .minis { grid-template-columns: 1fr; } }
+
+        .mini {
+            display: block;
+            text-decoration: none;
+            padding: 26px 26px 24px;
+            border: 1px solid var(--line);
+            border-radius: 20px;
+            background: var(--bg-soft);
+            transition: transform .4s var(--ease), border-color .3s;
+        }
+
+        .mini:hover { transform: translateY(-4px); border-color: var(--accent); }
+        .mini .k { font: 500 12px var(--mono); color: var(--accent); letter-spacing: .08em; text-transform: uppercase; }
+        .mini h3 { margin: 10px 0 6px; font: 600 1.45rem/1.15 var(--sans); letter-spacing: -0.02em; }
+        .mini p { margin: 0; color: var(--body); font-size: 15px; }
+        .mini .go { margin-top: 16px; display: inline-flex; gap: 8px; font: 500 13px var(--mono); color: var(--fg); }
+
+        /* ================= ABOUT ================= */
+        .about { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(40px, 7vw, 100px); align-items: start; }
+        @media (max-width: 920px) { .about { grid-template-columns: 1fr; } }
+
+        .about h2 { margin: 0; font: 600 clamp(2.4rem, 5vw, 4rem)/1 var(--sans); letter-spacing: -0.04em; }
+        .about p { color: var(--body); margin: 22px 0 0; max-width: 54ch; }
+        .about p strong { color: var(--fg); font-weight: 500; }
+
+        .portrait { position: relative; }
+        .portrait img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 22px; display: block; filter: grayscale(.15) contrast(1.03); }
+        .portrait::before { content: ""; position: absolute; inset: 18px -18px -18px 18px; border: 1px solid var(--accent); border-radius: 22px; z-index: -1; transition: inset .6s var(--ease); }
+        .portrait:hover::before { inset: 10px -10px -10px 10px; }
+        .portrait .tag { position: absolute; left: -14px; bottom: 28px; background: var(--fg); color: var(--bg); font: 500 12px var(--mono); padding: 8px 12px; border-radius: 8px; letter-spacing: .04em; }
+
+        .timeline { margin-top: 44px; border-top: 1px solid var(--line); }
+        .timeline div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+        @media (max-width: 560px) { .timeline div { grid-template-columns: 1fr; gap: 2px; } }
+        .timeline div > span:first-child { font: 500 13px var(--mono); color: var(--mid); padding-top: 2px; }
+        .timeline b { font-weight: 500; }
+        .timeline small { display: block; color: var(--mid); font-size: 13.5px; }
+
+        /* ================= CONTACT ================= */
+        .contact { text-align: center; padding-block: clamp(110px, 16vw, 200px) clamp(80px, 10vw, 120px); }
+        .contact h2 { margin: 20px 0 0; font: 600 clamp(2.8rem, 9vw, 7.6rem)/0.92 var(--sans); letter-spacing: -0.05em; }
+        .contact p { margin: 26px auto 0; max-width: 48ch; color: var(--body); }
+        .contact .row { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; }
+
+        footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-block: 26px 34px; border-top: 1px solid var(--line); font: 500 12.5px var(--mono); color: var(--mid); }
+
+        /* ================= REVEAL ================= */
+        .reveal { opacity: 0; transform: translateY(40px); transition: opacity 1s var(--ease), transform 1.2s var(--ease); }
+        .reveal.visible { opacity: 1; transform: none; }
+        .reveal.d1 { transition-delay: .1s; } .reveal.d2 { transition-delay: .2s; } .reveal.d3 { transition-delay: .3s; }
+        .no-js .reveal { opacity: 1; transform: none; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal { opacity: 1; transform: none; transition: none; }
+            .laptop, .phone { transition: none; }
+            .scroll-cue span::after, .hero h1 .swap .cursor { animation: none; }
+        }
+    </style>
+</head>
+
+<body class="no-js">
+    <!-- ================= RAIL ================= -->
+    <aside class="rail">
+        <a class="mono-logo" href="#home" aria-label="Back to top">DT</a>
+        <nav aria-label="Sections">
+            <a href="#work" data-spy="work">Work</a>
+            <a href="#built" data-spy="built">Built</a>
+            <a href="#about" data-spy="about">About</a>
+            <a href="#contact" data-spy="contact">Contact</a>
+        </nav>
+        <div class="tools">
+            <a href="https://github.com/KnightDanny" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.1 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5Z"/></svg></a>
+            <a href="https://www.linkedin.com/in/dannyhtsegaye/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2ZM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2ZM7.1 20.5H3.5V9h3.6v11.5ZM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0Z"/></svg></a>
+            <a href="https://t.me/KnightDanny" target="_blank" rel="noopener" aria-label="Telegram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.9 3.6 20.3 20.5c-.3 1.2-1 1.5-2 .9l-5.4-4-2.6 2.5c-.3.3-.5.5-1.1.5l.4-5.5 10-9c.4-.4-.1-.6-.7-.2L6.5 13.5 1.2 11.8c-1.2-.4-1.2-1.2.2-1.7L22.4 2c1-.4 1.8.2 1.5 1.6Z"/></svg></a>
+            <button type="button" id="theme" aria-label="Switch to light theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg></button>
+        </div>
+    </aside>
+
+    <main>
+        <!-- ================= HERO ================= -->
+        <section class="hero" id="home">
+            <canvas id="sphere" aria-hidden="true"></canvas>
+            <div class="wrap hero-copy">
+                <div class="eyebrow" data-scramble>Daniel H. Tsegaye</div>
+                <h1>Head of<br>Engineering<span class="swap"><span id="swap">+ Architect</span><span class="cursor"></span></span></h1>
+                <p class="sub">I lead the teams behind Hydrus.ai, Continuum and OncoChat at SDL Engineering, and I still write a lot of the code.</p>
+            </div>
+            <a class="scroll-cue" href="#work" aria-label="Scroll to work"><span></span>Scroll</a>
+        </section>
+
+        <!-- ================= WORK ================= -->
+        <section class="section wrap" id="work">
+            <div class="section-head"><span class="eyebrow" data-scramble>Products I lead</span></div>
+
+            <article class="panel reveal">
+                <div class="copy">
+                    <div class="index">01</div>
+                    <h2>Running engineering for three products at once</h2>
+                    <div class="role">SDL Engineering &middot; Head of Engineering &middot; 2024 &ndash; now</div>
+                    <p>I own technical direction and delivery across Hydrus.ai, Continuum and OncoChat. Before that I was a full stack engineer on the same codebases, from Feb 2023.</p>
+                    <ul>
+                        <li>Replaced a legacy Retool dashboard with an in-house Next.js platform, about 95% cheaper to run.</li>
+                        <li>Natural-language-to-SQL in Slack, screenshot OCR and semantic search with Gemini and pgvector.</li>
+                        <li>Rewrote the desktop agent from Electron to Rust/Tauri: 150MB down to 8MB.</li>
+                    </ul>
+                    <div class="stack"><span>Next.js</span><span>Node.js</span><span>Python</span><span>Rust/Tauri</span><span>GCP</span></div>
+                    <a class="btn" href="https://sdl.engineering/" target="_blank" rel="noopener">Visit site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+                </div>
+                <div class="stage">
+                    <div class="laptop"><div class="lid"><div class="screen">
+                        <img src="assets/site-sdl.jpg" alt="sdl.engineering home page" loading="lazy">
+                    </div></div><div class="base"></div></div>
+                </div>
+            </article>
+
+            <article class="panel flip reveal">
+                <div class="copy">
+                    <div class="index">02</div>
+                    <h2>A learning platform for universities</h2>
+                    <div class="role">Continuum &middot; Head of Engineering &middot; 2026 &ndash; now</div>
+                    <p>Multi-tenant, university-scoped and audited end to end. I own the architecture, the infrastructure and the delivery.</p>
+                    <ul>
+                        <li>A Claude super-admin agent that previews every change and waits for confirmation before it acts.</li>
+                        <li>A Django/DRF backend split into 12+ apps, with per-university data isolation.</li>
+                        <li>Terraform on GCP with scale-to-zero dev and test: cloud spend down 40 to 60%.</li>
+                    </ul>
+                    <div class="stack"><span>Django REST</span><span>Terraform</span><span>Cloud Run</span><span>Claude API</span></div>
+                    <a class="btn" href="https://www.continuumedtech.com/" target="_blank" rel="noopener">Visit site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+                </div>
+                <div class="stage">
+                    <div class="laptop"><div class="lid"><div class="screen">
+                        <img src="assets/site-continuum.jpg" alt="continuumedtech.com home page" loading="lazy">
+                    </div></div><div class="base"></div></div>
+                </div>
+            </article>
+
+            <article class="panel reveal">
+                <div class="copy">
+                    <div class="index">03</div>
+                    <h2>Audit-ready evidence for AI governance and sustainability</h2>
+                    <div class="role">Hydrus.ai &middot; Head of Engineering &middot; 2023 &ndash; now</div>
+                    <p>A platform that collects and evidences the data behind AI governance and emissions reporting. I joined as a full stack engineer in 2023 and have led it since April 2024.</p>
+                    <ul>
+                        <li>Lead frontend contributor on the production React app, with 500+ commits.</li>
+                        <li>Lambda services and data-integrity tooling for Scope 1, 2 and 3 calculations.</li>
+                        <li>A security push on the AI-native rewrite that closed about 25 findings.</li>
+                    </ul>
+                    <div class="stack"><span>React</span><span>AWS Lambda</span><span>GraphQL</span><span>Claude API</span></div>
+                    <a class="btn" href="https://hydrus.ai/" target="_blank" rel="noopener">Visit site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+                </div>
+                <div class="stage">
+                    <div class="laptop"><div class="lid"><div class="screen">
+                        <img src="assets/site-hydrus.jpg" alt="hydrus.ai home page" loading="lazy">
+                    </div></div><div class="base"></div></div>
+                </div>
+            </article>
+
+            <article class="panel flip reveal">
+                <div class="copy">
+                    <div class="index">04</div>
+                    <h2>AI that keeps patients in the loop</h2>
+                    <div class="role">OncoChat &middot; Head of Engineering &middot; Jan &ndash; Oct 2025</div>
+                    <p>Patient outreach and insurance support for cancer care, built for Sifnos through SDL Engineering.</p>
+                    <ul>
+                        <li>Outreach agents that escalate across channels, loop in caregivers, and respect an SMS consent gate.</li>
+                        <li>A security and privacy round: a stored XSS, an IDOR and an email injection fixed.</li>
+                        <li>Insurance-appeal letters grounded in the patient's actual plan documents.</li>
+                    </ul>
+                    <div class="stack"><span>Next.js 15</span><span>pgvector</span><span>Vertex AI</span><span>Twilio</span></div>
+                </div>
+                <div class="stage">
+                    <div class="phone"><div class="screen">
+                        <div class="card" style="background: linear-gradient(170deg, #831843, #4c0519 60%, #1f0a14); padding: 12% 10%"><div class="lines"></div>
+                            <div class="top"><span>OncoChat</span><span>2025</span></div>
+                            <div class="mid"><b style="font-size: clamp(1.7rem, 3vw, 2.4rem)">Nobody<br>slips<br>through.</b><span>Proactive outreach for patients and caregivers</span></div>
+                            <div class="bot" style="flex-direction: column; gap: 10px"><div>Channels<strong>SMS &middot; Email &middot; Voice</strong></div><div>Consent<strong>Gated</strong></div></div>
+                        </div>
+                    </div></div>
+                </div>
+            </article>
+        </section>
+
+        <!-- ================= BUILT ================= -->
+        <section class="section wrap" id="built">
+            <div class="section-head"><span class="eyebrow" data-scramble>Things I built</span></div>
+
+            <article class="panel reveal">
+                <div class="copy">
+                    <div class="index">05</div>
+                    <h2>A home for a film club in Addis</h2>
+                    <div class="role">Club 5 to 7 &middot; Side project</div>
+                    <p>Members sign in with Google, RSVP to screenings and browse the club's picks. Admins run events from their own panel.</p>
+                    <div class="stack"><span>Next.js</span><span>Prisma</span><span>Postgres</span><span>NextAuth.js</span></div>
+                    <a class="btn" href="https://5to7.club/home" target="_blank" rel="noopener">Visit site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+                </div>
+                <div class="stage">
+                    <div class="laptop"><div class="lid"><div class="screen"><img src="assets/club-5-to-7.jpg" alt="Club 5 to 7 home page" loading="lazy"></div></div><div class="base"></div></div>
+                </div>
+            </article>
+
+            <article class="panel flip reveal">
+                <div class="copy">
+                    <div class="index">06</div>
+                    <h2>Every P2P price, side by side</h2>
+                    <div class="role">P2P Price Tracker &middot; Side project</div>
+                    <p>Pulls peer-to-peer crypto prices from Binance, Bybit, OKX and MEXC and shows the spread in your own currency.</p>
+                    <div class="stack"><span>Python</span><span>Flask</span><span>JavaScript</span></div>
+                    <a class="btn" href="https://p2p-price-fetch.onrender.com/" target="_blank" rel="noopener">Visit site <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+                </div>
+                <div class="stage">
+                    <div class="laptop"><div class="lid"><div class="screen"><img src="assets/p2p-price-tracker.jpg" alt="P2P Price Tracker dashboard" loading="lazy"></div></div><div class="base"></div></div>
+                </div>
+            </article>
+
+            <div class="minis reveal">
+                <a class="mini" href="https://github.com/KnightDanny/finance-and-transactions-tracker/releases/latest" target="_blank" rel="noopener"><span class="k">Android</span><h3>Finance Tracker</h3><p>Turns CBE and TeleBirr SMS into budgets and net worth, fully offline.</p><span class="go">Download the APK &#8599;</span></a>
+                <a class="mini" href="https://github.com/KnightDanny/focusflow" target="_blank" rel="noopener"><span class="k">Web</span><h3>FocusFlow</h3><p>Pomodoro and deep-focus timers with ambient sound, tasks and analytics.</p><span class="go">View source &#8599;</span></a>
+            </div>
+        </section>
+
+        <!-- ================= ABOUT ================= -->
+        <section class="section wrap" id="about">
+            <div class="section-head"><span class="eyebrow" data-scramble>About me</span></div>
+            <div class="about">
+                <div class="reveal">
+                    <h2>Hi, I'm Daniel.</h2>
+                    <p>I'm Head of Engineering at <strong>SDL Engineering</strong> in Addis Ababa, working remotely with teams in the US. I like problems where <strong>architecture, security and cost</strong> meet: multi-tenant data, LLM agents that confirm before they act, and infrastructure that costs less without breaking.</p>
+                    <p>Before SDL I was Head of Development at <strong>A2SV</strong>, a Google-backed academy, where I led AfroChat and Eskalate and mentored 100+ engineers across three countries.</p>
+                    <div class="timeline">
+                        <div><span>2024 &ndash; now</span><span><b>Head of Engineering, SDL Engineering</b><small>Hydrus.ai, Continuum, OncoChat</small></span></div>
+                        <div><span>2023 &ndash; 2024</span><span><b>Full Stack Engineer, SDL Engineering</b><small>Hydrus.ai on AWS</small></span></div>
+                        <div><span>2022 &ndash; 2023</span><span><b>Head of Development, A2SV</b><small>AfroChat, Eskalate, 100+ engineers mentored</small></span></div>
+                        <div><span>2018 &ndash; 2022</span><span><b>BSc Software Engineering</b><small>Addis Ababa University</small></span></div>
+                        <div><span>2024 &ndash; 2025</span><span><b>CS50x</b><small>Harvard University</small></span></div>
+                    </div>
+                    <a class="btn ghost" href="#contact">Send me a message <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+                </div>
+                <div class="portrait reveal d2">
+                    <img src="assets/daniel.jpg" alt="Portrait of Daniel H. Tsegaye" loading="lazy">
+                    <span class="tag">Addis Ababa &middot; UTC+3</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= CONTACT ================= -->
+        <section class="contact wrap" id="contact">
+            <span class="eyebrow" data-scramble>Say hello</span>
+            <h2 class="reveal">Let's build<br>something.</h2>
+            <p class="reveal d1">Open to senior engineering leadership roles and ambitious product work. Telegram is the fastest way to reach me.</p>
+            <div class="row reveal d2">
+                <a class="btn" href="https://t.me/KnightDanny" target="_blank" rel="noopener">Telegram @KnightDanny <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+                <button class="btn ghost" type="button" id="copy" data-email="danielhabtamutsegaye@gmail.com">Copy my email</button>
+            </div>
+        </section>
+    </main>
+
+    <footer><div class="wrap" style="margin-left: auto"><span>&copy; 2026 Daniel H. Tsegaye</span><span>Built by hand &middot; three.js</span></div></footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script>
+        document.body.classList.remove('no-js');
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        /* ---------- theme ---------- */
+        const root = document.documentElement;
+        const themeBtn = document.getElementById('theme');
+        try { const t = localStorage.getItem('theme'); if (t) root.dataset.theme = t; } catch (e) {}
+        function syncThemeLabel() { themeBtn.setAttribute('aria-label', root.dataset.theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'); }
+        syncThemeLabel();
+        themeBtn.addEventListener('click', () => {
+            root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+            try { localStorage.setItem('theme', root.dataset.theme); } catch (e) {}
+            syncThemeLabel();
+            if (window.__sphereTheme) window.__sphereTheme();
+        });
+
+        /* ---------- text scramble ---------- */
+        const glyphs = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#%&*+<>/';
+        function scramble(el, text, dur = 900) {
+            if (reduce) { el.textContent = text; return; }
+            const start = performance.now();
+            function frame(now) {
+                const p = Math.min(1, (now - start) / dur);
+                const fixed = Math.floor(p * text.length);
+                let out = text.slice(0, fixed);
+                for (let i = fixed; i < text.length; i++) out += text[i] === ' ' ? ' ' : glyphs[Math.floor(Math.random() * glyphs.length)];
+                el.textContent = out;
+                if (p < 1) requestAnimationFrame(frame);
+            }
+            requestAnimationFrame(frame);
+        }
+
+        const scrambleObs = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { scramble(e.target, e.target.dataset.text); scrambleObs.unobserve(e.target); } });
+        }, { threshold: .6 });
+        document.querySelectorAll('[data-scramble]').forEach(el => { el.dataset.text = el.textContent; scrambleObs.observe(el); });
+
+        /* ---------- rotating hero word ---------- */
+        const swap = document.getElementById('swap');
+        const words = ['+ Architect', '+ Builder', '+ AI Engineer', '+ Mentor'];
+        let wi = 0;
+        if (!reduce) setInterval(() => { wi = (wi + 1) % words.length; scramble(swap, words[wi], 700); }, 3200);
+
+        /* ---------- reveal on scroll ---------- */
+        const revObs = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); revObs.unobserve(e.target); } });
+        }, { threshold: .18 });
+        document.querySelectorAll('.reveal').forEach(el => revObs.observe(el));
+
+        /* ---------- nav scroll-spy ---------- */
+        const spyLinks = document.querySelectorAll('[data-spy]');
+        const spyObs = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) spyLinks.forEach(a => a.classList.toggle('on', a.dataset.spy === e.target.id)); });
+        }, { rootMargin: '-45% 0px -50% 0px' });
+        ['work', 'built', 'about', 'contact'].forEach(id => spyObs.observe(document.getElementById(id)));
+
+        /* ---------- copy email ---------- */
+        const copyBtn = document.getElementById('copy');
+        copyBtn.addEventListener('click', () => {
+            const email = copyBtn.dataset.email;
+            const done = () => { copyBtn.textContent = 'Copied'; setTimeout(() => copyBtn.textContent = 'Copy my email', 1800); };
+            if (navigator.clipboard) navigator.clipboard.writeText(email).then(done, () => copyBtn.textContent = email);
+            else copyBtn.textContent = email;
+        });
+
+        /* ---------- isometric infrastructure ----------
+           A small architecture diagram: a rack per product (Hydrus, Continuum,
+           OncoChat), an API tier, two databases and a cloud, with packets
+           travelling along the links. */
+        (function () {
+            if (!window.THREE) return;
+            const canvas = document.getElementById('sphere');
+            const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            const scene = new THREE.Scene();
+            const camera = new THREE.OrthographicCamera(-6, 6, 4, -4, 0.1, 100);
+            camera.position.set(10, 9, 10);
+            camera.lookAt(0, 0, 0);
+
+            const amb = new THREE.AmbientLight(0x6aa8b8, 0.55);
+            const sun = new THREE.DirectionalLight(0xffffff, 0.9);
+            sun.position.set(6, 10, 4);
+            scene.add(amb, sun);
+
+            const world = new THREE.Group();
+            scene.add(world);
+
+            const grid = new THREE.GridHelper(10, 20, 0xffffff, 0xffffff);
+            grid.material.vertexColors = false;
+            grid.material.transparent = true;
+            grid.material.opacity = 0.55;
+            grid.visible = false;
+
+            const rackMat = new THREE.MeshStandardMaterial({ roughness: 0.55, metalness: 0.25 });
+            const dbMat = new THREE.MeshStandardMaterial({ roughness: 0.4 });
+            const dbTopMat = new THREE.MeshStandardMaterial({ roughness: 0.4 });
+            const cloudMat = new THREE.MeshStandardMaterial({ roughness: 0.9 });
+            const nodes = {};
+
+            function rack(name, x, z, ledColor) {
+                const g = new THREE.Group();
+                g.position.set(x, 0, z);
+                for (let i = 0; i < 3; i++) {
+                    const b = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.32, 0.9), rackMat);
+                    b.position.y = 0.18 + i * 0.36;
+                    g.add(b);
+                    const led = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.04, 0.02), new THREE.MeshBasicMaterial({ color: ledColor }));
+                    led.position.set(0, 0.18 + i * 0.36, 0.46);
+                    g.add(led);
+                }
+                world.add(g);
+                nodes[name] = new THREE.Vector3(x, 1.2, z);
+            }
+
+            function database(name, x, z) {
+                const g = new THREE.Group();
+                g.position.set(x, 0, z);
+                for (let i = 0; i < 3; i++) {
+                    const c = new THREE.Mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.28, 32), i === 2 ? dbTopMat : dbMat);
+                    c.position.y = 0.16 + i * 0.32;
+                    g.add(c);
+                }
+                world.add(g);
+                nodes[name] = new THREE.Vector3(x, 1.1, z);
+            }
+
+            function cloud(name, x, z) {
+                const g = new THREE.Group();
+                g.position.set(x, 1.6, z);
+                [[0, 0, 0, 0.55], [0.55, -0.1, 0, 0.42], [-0.55, -0.1, 0, 0.42], [0.2, 0.25, 0, 0.4]].forEach(a => {
+                    const s = new THREE.Mesh(new THREE.SphereGeometry(a[3], 24, 24), cloudMat);
+                    s.position.set(a[0], a[1], a[2]);
+                    g.add(s);
+                });
+                world.add(g);
+                nodes[name] = new THREE.Vector3(x, 1.6, z);
+            }
+
+            rack('hydrus', -3, -1.5, 0x60a5fa);
+            rack('continuum', -1, 2.5, 0x34d399);
+            rack('oncochat', 2.5, 2, 0xf472b6);
+            rack('api', 0, -2.8, 0x00e5ff);
+            database('postgres', 3, -1.5);
+            database('mongo', -2.6, -3.2);
+            cloud('cloud', 0, 0.2);
+
+            const links = [['cloud', 'hydrus'], ['cloud', 'continuum'], ['cloud', 'oncochat'], ['cloud', 'api'], ['api', 'postgres'],
+                           ['hydrus', 'mongo'], ['continuum', 'postgres'], ['oncochat', 'postgres'], ['api', 'hydrus']];
+            const lp = [];
+            links.forEach(l => { const a = nodes[l[0]], b = nodes[l[1]]; lp.push(a.x, 0.02, a.z, b.x, 0.02, b.z); });
+            const linkGeo = new THREE.BufferGeometry();
+            linkGeo.setAttribute('position', new THREE.Float32BufferAttribute(lp, 3));
+            const linkMat = new THREE.LineBasicMaterial({ transparent: true, opacity: 0.35 });
+            world.add(new THREE.LineSegments(linkGeo, linkMat));
+
+            const packetMatA = new THREE.MeshBasicMaterial();
+            const packetMatB = new THREE.MeshBasicMaterial();
+            const packets = [];
+            for (let i = 0; i < 18; i++) {
+                const m = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.12, 0.12), i % 3 ? packetMatA : packetMatB);
+                world.add(m);
+                packets.push({ m, l: links[i % links.length], t: Math.random(), s: 0.25 + Math.random() * 0.35, dir: Math.random() < 0.5 });
+            }
+
+            function theme() {
+                const dark = root.dataset.theme === 'dark';
+                rackMat.color.set(dark ? '#20252e' : '#e4e6ea');
+                dbMat.color.set(dark ? '#1b3a44' : '#cfe3e7');
+                dbTopMat.color.set(dark ? '#0e7490' : '#0a7f8f');
+                cloudMat.color.set(dark ? '#dff7fb' : '#ffffff');
+                grid.material.color.set(dark ? '#1d3238' : '#b9c7cb');
+                grid.material.opacity = dark ? 0.6 : 0.55;
+                linkMat.color.set(dark ? '#00e5ff' : '#0a7f8f');
+                linkMat.opacity = dark ? 0.35 : 0.55;
+                packetMatA.color.set(dark ? '#00e5ff' : '#0a7f8f');
+                packetMatB.color.set(dark ? '#ffffff' : '#12212a');
+                amb.intensity = dark ? 0.55 : 0.85;
+            }
+            theme();
+            window.__sphereTheme = theme;
+
+            // Measure the scene once, in camera space, so it can be fitted to whatever room the page leaves for it.
+            camera.updateMatrixWorld();
+            const bounds = new THREE.Box3().setFromObject(world);
+            const ext = { minX: Infinity, maxX: -Infinity, minY: Infinity, maxY: -Infinity };
+            [bounds.min.x, bounds.max.x].forEach(x => [bounds.min.y, bounds.max.y].forEach(y => [bounds.min.z, bounds.max.z].forEach(z => {
+                const p = new THREE.Vector3(x, y, z).applyMatrix4(camera.matrixWorldInverse);
+                ext.minX = Math.min(ext.minX, p.x); ext.maxX = Math.max(ext.maxX, p.x);
+                ext.minY = Math.min(ext.minY, p.y); ext.maxY = Math.max(ext.maxY, p.y);
+            })));
+            const sceneW = ext.maxX - ext.minX, sceneH = ext.maxY - ext.minY;
+            const sceneC = new THREE.Vector2((ext.minX + ext.maxX) / 2, (ext.minY + ext.maxY) / 2);
+            const camRight = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
+            const camUp = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
+
+            const copyEl = document.querySelector('.hero-copy');
+            function textBox() {
+                // union of the actual text boxes (block elements span the full width, text does not)
+                const r = document.createRange();
+                r.selectNodeContents(copyEl);
+                return r.getBoundingClientRect();
+            }
+
+            const heroEl = canvas.closest('.hero');
+            function size() {
+                // 1) decide the layout from the text width (independent of vertical placement)
+                const vw = heroEl.clientWidth;
+                const c0 = heroEl.getBoundingClientRect(), t0 = textBox();
+                const gap = Math.max(32, vw * 0.03), edge = Math.max(16, vw * 0.025);
+                const sideW = vw - edge - (t0.right - c0.left + gap);
+                const side = sideW >= Math.max(380, vw * 0.3);
+
+                // 2) stacked: reserve a band above the text sized to the screen
+                const topPad = vw <= 820 ? 80 : 40;
+                const bandH = Math.round(Math.min((vw - edge * 2) / (sceneW / sceneH), window.innerHeight * 0.42));
+                heroEl.classList.toggle('stacked', !side);
+                heroEl.style.setProperty('--scene-top', topPad + 'px');
+                heroEl.style.setProperty('--scene-h', bandH + 'px');
+
+                // 3) measure after the layout settles
+                const w = canvas.clientWidth, h = canvas.clientHeight;
+                renderer.setSize(w, h, false);
+                const c = canvas.getBoundingClientRect(), t = textBox();
+                const textRight = t.right - c.left;
+                const box = side
+                    ? { x: textRight + gap, y: h * 0.1, w: sideW, h: h * 0.8 }
+                    : { x: edge, y: topPad, w: w - edge * 2, h: bandH };
+
+                // pixels per world unit so the scene fills the box, capped so it never towers over the page
+                const ppu = Math.min(box.w / sceneW, box.h / sceneH, (window.innerHeight * 0.85) / sceneH);
+                const view = h / (2 * ppu), aspect = w / h;
+                camera.left = -view * aspect; camera.right = view * aspect;
+                camera.top = view; camera.bottom = -view;
+                camera.updateProjectionMatrix();
+
+                // centre the scene in the box
+                const ux = (box.x + box.w / 2 - w / 2) / ppu - sceneC.x;
+                const uy = -(box.y + box.h / 2 - h / 2) / ppu - sceneC.y;
+                world.position.copy(camRight).multiplyScalar(ux).addScaledVector(camUp, uy);
+                window.__heroFit = { w, h, textRight: Math.round(textRight), box, ppu: +ppu.toFixed(1), sceneW: +sceneW.toFixed(2), sceneH: +sceneH.toFixed(2) };
+            }
+            if (document.fonts && document.fonts.ready) document.fonts.ready.then(size);
+            size();
+            window.addEventListener('resize', size);
+
+            let target = 0, turn = 0;
+            window.addEventListener('pointermove', e => { target = (e.clientX / window.innerWidth - 0.5) * 0.7; }, { passive: true });
+
+            let visible = true;
+            new IntersectionObserver(es => { visible = es[0].isIntersecting; }).observe(canvas);
+
+            const clock = new THREE.Clock();
+            function loop() {
+                requestAnimationFrame(loop);
+                if (!visible) return;
+                const dt = Math.min(clock.getDelta(), 0.05);
+                turn += (target - turn) * 0.04;
+                world.rotation.y = turn;
+                if (!reduce) {
+                    packets.forEach(p => {
+                        p.t += dt * p.s;
+                        if (p.t > 1) { p.t = 0; p.dir = !p.dir; }
+                        const a = nodes[p.l[p.dir ? 0 : 1]], b = nodes[p.l[p.dir ? 1 : 0]];
+                        p.m.position.set(a.x + (b.x - a.x) * p.t, 0.1 + Math.sin(p.t * Math.PI) * 0.25, a.z + (b.z - a.z) * p.t);
+                    });
+                }
+                renderer.render(scene, camera);
+            }
+            loop();
+        })();
+    </script>
+</body>
+
+</html>
